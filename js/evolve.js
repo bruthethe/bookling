@@ -1,5 +1,6 @@
 // Evolution animation: the old picture flashes white faster and faster, then the new one fades
 // in from the white with a pop, a burst of stars, and the app colours shifting to the new creature.
+// With "reduce motion" on, a calm version plays instead: a slow cross-fade, no flashing, no stars.
 // Everything is driven by CSS classes (no inline style attributes: the CSP forbids them).
 import {S} from './state.js';
 import {$} from './dom.js';
@@ -34,12 +35,23 @@ function burst(fx,count,spread){
 // fromHTML: markup of the current picture; toHTML(): markup of the new one (called late, so a
 // sprite that was still downloading can make it in); toId: dex number of the new creature.
 export async function playEvolution({fromHTML,toHTML,toId}){
-  if(busy||reducedMotion())return;
+  if(busy)return;
   busy=true; // set before any await, so render() leaves the picture alone from this moment on
   const pet=$('petArt'),fx=$('fx'),aura=$('aura');
   try{
     pet.innerHTML=fromHTML;
     wantSprites([toId]); // start fetching the new sprite while the old one flashes
+
+    if(reducedMotion()){ // calm version: fade out, swap (colours shift too), fade in
+      pet.classList.add('calm');
+      await frame();pet.classList.add('calm-out');
+      await wait(750);
+      {const t0=Date.now();while(!getSprite(toId)&&isFetching(toId)&&Date.now()-t0<2500)await wait(100)}
+      pet.innerHTML=toHTML();applyTheme(toId);
+      await frame();pet.classList.remove('calm-out');
+      await wait(900);
+      return;
+    }
     aura.classList.add('on');
 
     // 1) flashing silhouette, faster and faster
@@ -66,7 +78,7 @@ export async function playEvolution({fromHTML,toHTML,toId}){
     burst(fx,14,95);
     await wait(1500);
   }finally{
-    pet.classList.remove('evo','evo-white','evo-fade','evo-pop');
+    pet.classList.remove('evo','evo-white','evo-fade','evo-pop','calm','calm-out');
     aura.classList.remove('on');
     fx.replaceChildren();
     busy=false;
