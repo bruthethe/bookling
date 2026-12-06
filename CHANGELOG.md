@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Evolution animation: the creature flashes white faster and faster, then the new form fades in with a pop, a burst of stars and the app colours shifting to match. With "reduce motion" on in the system, a calm cross-fade plays instead (no flashing, no stars).
+
 ### Fixed
 - Dark mode: switching the system theme while the app was open left text light on a light background. Light/dark colours are now computed in CSS from the creature's hue only.
 - Text on the dynamic accent colours (buttons, active tab, dex numbers) is now always readable: black or white is picked by lightness, and every pair measured at 4.5:1 or better across 24 hues in both modes.

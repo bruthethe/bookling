@@ -16,7 +16,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 main{max-width:520px;margin:0 auto;padding:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 h2{font-size:15px;margin:0 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;background:var(--ac);color:var(--on-ac);cursor:pointer}
+button{transition:background .6s,opacity .2s;font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;background:var(--ac);color:var(--on-ac);cursor:pointer}
 button.sec{background:var(--line);color:var(--ink)}
 button:disabled{opacity:.4}
 .row{display:flex;gap:10px;align-items:center}
@@ -26,7 +26,7 @@ label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}
 .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--ok);transition:width .4s}
 .bar.h>i{background:var(--ac)}
-.stage{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.stage{display:flex;flex-direction:column;align-items:center;padding:10px 0;position:relative}
 .pet{width:90px;height:90px;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .pet.eat{animation:eat .5s 2}
@@ -91,3 +91,17 @@ details.card[open]>summary{margin-bottom:10px;color:var(--ink)}
 details.card[open]>summary::after{transform:rotate(90deg)}
 details.card>summary:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
 button.ok,button.sec.ok{background:var(--ok);color:var(--on-ok)}
+/* evolution animation (see js/evolve.js). The pet's centre is 55px below the top of .stage. */
+.pet{position:relative;z-index:1}
+.aura{position:absolute;left:50%;top:55px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,var(--ac) 0%,transparent 68%);opacity:0;transform:scale(.4);transition:opacity .9s,transform 2.6s ease-out;pointer-events:none}
+.aura.on{opacity:.6;transform:scale(1.5)}
+.fx{position:absolute;left:50%;top:55px;width:0;height:0;pointer-events:none;z-index:2}
+.pet.evo-white{filter:brightness(0) invert(1) drop-shadow(0 0 5px var(--ac)) drop-shadow(0 0 12px var(--ac))}
+.pet.evo-fade{transition:filter .9s ease-out}
+.pet.evo-pop{animation:evopop .8s ease-out}
+@keyframes evopop{0%{transform:scale(1.4)}55%{transform:scale(.94)}100%{transform:scale(1)}}
+.spark{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);background:var(--c);opacity:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:spark var(--t) var(--d) ease-out forwards}
+@keyframes spark{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}18%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(200deg);opacity:0}}
+/* calm evolution for "reduce motion": opacity only, no movement or flashing */
+.pet.calm-out{opacity:0}
+@media(prefers-reduced-motion:reduce){.pet.calm{transition:opacity .75s ease!important}}

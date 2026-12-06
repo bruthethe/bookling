@@ -47,6 +47,7 @@ Plain ES modules, no build, no framework. State is one object `S` that every mod
 | `theme.js` | Reads a 32×32 sample of the current sprite and derives the app colours |
 | `art.js` | Original placeholder art, generated as SVG per dex number |
 | `ui.js` | Rendering from state (text goes through `textContent` or is built from numbers only) |
+| `evolve.js` | Evolution animation (CSS-class driven; calm cross-fade when reduced motion is on) |
 | `pwa.js` | Service worker, `storage.persist()`, install button |
 
 **Persistence**
