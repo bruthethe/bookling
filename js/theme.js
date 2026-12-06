@@ -3,12 +3,9 @@ import {getSprite} from './sprites.js';
 // Theme: app colours come from the current sprite
 let themeKey='';
 export function setTheme(h1,h2){
-  const d=matchMedia('(prefers-color-scheme: dark)').matches,r=document.documentElement.style;
-  r.setProperty('--ac','hsl('+h1+',70%,'+(d?62:46)+'%)');
-  r.setProperty('--ok','hsl('+h2+',55%,'+(d?52:38)+'%)');
-  r.setProperty('--bg','hsl('+h1+',28%,'+(d?9:94)+'%)');
-  r.setProperty('--card','hsl('+h1+',22%,'+(d?13:99)+'%)');
-  r.setProperty('--line','hsl('+h1+',16%,'+(d?22:85)+'%)');
+  // Only the hues: light/dark colours are computed by the CSS (see the :root rules in style.css).
+  const r=document.documentElement.style;
+  r.setProperty('--h1',h1);r.setProperty('--h2',h2);
 }
 export function themeFromSprite(url,id){
   const im=new Image();
