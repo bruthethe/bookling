@@ -34,7 +34,7 @@ export async function importBadges(files){
   return n;
 }
 
-function loadJSZip(){return new Promise((res,rej)=>{if(window.JSZip)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=res;s.onerror=()=>rej();document.head.appendChild(s)})}
+function loadJSZip(){return new Promise((res,rej)=>{if(window.JSZip)return res();const s=document.createElement('script');s.src='vendor/jszip.min.js';s.onload=res;s.onerror=()=>rej();document.head.appendChild(s)})}
 
 // Returns how many sprites were imported (files named by dex number, or a ZIP of them)
 export async function importSprites(files){

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Bookling</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -18,15 +19,15 @@
   <div class="card">
     <div class="stage">
       <div id="petArt" class="pet"></div>
-      <b id="petName" style="font-size:20px;margin-top:6px"></b>
+      <b id="petName"></b>
       <small id="petSub"></small>
     </div>
     <div class="meta"><span>XP</span><span id="xpTxt"></span></div>
     <div class="bar"><i id="xpBar"></i></div>
     <div class="meta"><span>Hunger</span><span id="hgTxt"></span></div>
     <div class="bar h"><i id="hgBar"></i></div>
-    <p style="margin:14px 0 0"><button id="feed" style="width:100%" aria-label="Feed a berry">🍓</button></p>
-    <div class="row" id="rareRow" style="margin-top:8px;display:none">
+    <p class="feedp"><button id="feed" class="full" aria-label="Feed a berry">🍓</button></p>
+    <div class="row" id="rareRow">
       <button class="sec" id="feedGold" aria-label="Feed a golden berry"></button>
       <button class="sec" id="feedCrystal" aria-label="Feed a crystal berry"></button>
     </div>
@@ -39,24 +40,24 @@
     <div class="row">
       <button class="sec" data-buy="max">Buy max</button>
     </div>
-    <div id="packRes" style="margin-top:10px"></div>
+    <div id="packRes"></div>
   </div>
 </section>
 
 <section id="tab-read" hidden>
   <div class="card">
     <h2>Streak</h2>
-    <b id="streakTxt" style="font-size:18px"></b><br>
+    <b id="streakTxt"></b><br>
     <small id="streakSub"></small>
-    <p style="margin:12px 0 4px"><button id="bookBtn" class="sec" style="width:100%">I finished a book</button></p>
+    <p class="bookp"><button id="bookBtn" class="sec full">I finished a book</button></p>
     <small id="bookInfo"></small>
   </div>
   <div class="card">
     <h2>Log reading</h2>
     <label>Book pages read</label>
-    <div class="row"><input id="pages" type="number" min="1" inputmode="numeric" placeholder="e.g. 30"><button id="addPages" style="flex:0 0 auto">Earn</button></div>
+    <div class="row"><input id="pages" type="number" min="1" inputmode="numeric" placeholder="e.g. 30"><button id="addPages" class="auto">Earn</button></div>
     <label>Manga chapters read</label>
-    <div class="row"><input id="chaps" type="number" min="1" inputmode="numeric" placeholder="e.g. 3"><button id="addChaps" style="flex:0 0 auto">Earn</button></div>
+    <div class="row"><input id="chaps" type="number" min="1" inputmode="numeric" placeholder="e.g. 3"><button id="addChaps" class="auto">Earn</button></div>
     <small id="rateInfo"></small>
   </div>
   <div class="card"><h2>History</h2><div id="log"></div></div>
@@ -78,7 +79,7 @@
 <section id="tab-cfg" hidden>
   <div class="card">
     <h2>How it works</h2>
-    <ul id="rules" style="margin:0;padding-left:18px;font-size:14px;line-height:1.5"></ul>
+    <ul id="rules"></ul>
   </div>
   <div class="card">
     <h2>Economy</h2>
@@ -87,7 +88,7 @@
     <label>Price of one berry</label><input id="cPrice" type="number" min="1">
     <label>XP per berry</label><input id="cXp" type="number" min="1">
     <label>Coins per finished book</label><input id="cBook" type="number" min="0">
-    <p><button id="saveCfg" style="width:100%">Save</button></p>
+    <p><button id="saveCfg" class="full">Save</button></p>
   </div>
   <div class="card">
     <h2>Sprites</h2>
@@ -103,7 +104,7 @@
     <small>Your progress is saved only in this browser. Copy the code below to keep it somewhere safe, or paste a code and press Import to restore it. Sprites are not included in the code.</small>
     <p><textarea id="bk"></textarea></p>
     <div class="row"><button class="sec" id="exp">Generate code</button><button class="sec" id="imp">Import</button></div>
-    <p><button class="sec" id="reset" style="width:100%">Start over</button></p>
+    <p><button class="sec full" id="reset">Start over</button></p>
   </div>
 </section>
 </main>
