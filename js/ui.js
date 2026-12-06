@@ -1,7 +1,7 @@
 import {LINES,BADGE_ENDS,BSHAPES} from './data.js';
 import {S} from './state.js';
 import {$} from './dom.js';
-import {SP,BSP,dbOk} from './sprites.js';
+import {BSP,dbOk,getSprite,wantSprites} from './sprites.js';
 import {art} from './art.js';
 import {applyTheme} from './theme.js';
 import {HUNGER_MIN,tick,lineInfo,stageOf,xpNeed,badgeGot,badgeCount,daysSince,streakToday,streakMult} from './economy.js';
@@ -10,9 +10,11 @@ export function render(){
   tick();
   const info=lineInfo(),st=stageOf(),id=LINES[S.line][st];
   const finished=S.done.length>=LINES.length;
-  $('petArt').innerHTML=SP[id]?'<img class="sp" alt="" src="'+SP[id]+'">':art(id,st);
+  const reached=S.done.flatMap(i=>LINES[i]);if(!finished)reached.push(...LINES[S.line].slice(0,st+1));
+  wantSprites(reached);
+  $('petArt').innerHTML=getSprite(id)?'<img class="sp" alt="" src="'+getSprite(id)+'">':art(id,st);
   applyTheme(id);
-  $('spInfo').textContent=Object.keys(SP).length+' of 151 sprites loaded'+(dbOk?'':' (no storage: kept only until you close)');
+  $('spInfo').textContent=LINES.flat().filter(getSprite).length+' of 151 sprites loaded'+(dbOk?'':' (no storage: kept only until you close)');
   $('petName').textContent='Level '+S.level;
   const nextEv=info.ev[st];
   $('petSub').textContent=nextEv?'Evolves at level '+nextEv:'Final form';
@@ -51,7 +53,8 @@ export function render(){
   $('badges').innerHTML=BADGE_ENDS.map((e,i)=>'<div class="bd'+(badgeGot(e)?'':' off')+'">'+(BSP[i+1]?'<img alt="" src="'+BSP[i+1]+'">':'<svg viewBox="0 0 44 44"><g fill="hsl('+(45*i+10)+',70%,55%)">'+BSHAPES[i]+'</g><circle cx="22" cy="22" r="5" fill="#fff" fill-opacity=".55"/></svg>')+'<span>#'+e+'</span></div>').join('');
   $('bdInfo').textContent=Object.keys(BSP).length+' of 8 badges loaded';
   $('badgeCount').textContent='('+badgeCount()+'/8)';
-  $('dexGrid').innerHTML=LINES.map((ln,i)=>{const dn=S.done.includes(i),cur=i===S.line&&!finished;return ln.map((n,j)=>{const c=dn?'got':cur?(j<st?'got':j===st?'now':'lock'):'lock';return SP[n]?'<div class="dx '+c+'"><img alt="" src="'+SP[n]+'"></div>':'<div class="dx ns '+(c==='lock'?'':c)+'">'+n+'</div>'}).join('')}).join('');
+  $('dexGrid').innerHTML=LINES.map((ln,i)=>{const dn=S.done.includes(i),cur=i===S.line&&!finished;return ln.map((n,j)=>{const c=dn?'got':cur?(j<st?'got':j===st?'now':'lock'):'lock';return getSprite(n)?'<div class="dx '+c+'"><img alt="" src="'+getSprite(n)+'"></div>':'<div class="dx ns '+(c==='lock'?'':c)+'">'+n+'</div>'}).join('')}).join('');
+  $('remoteOn').checked=S.remote;
   $('cPage').value=S.cfg.page;$('cChap').value=S.cfg.chap;$('cPrice').value=S.cfg.price;$('cXp').value=S.cfg.xp;$('cBook').value=S.cfg.book;
   const nb=Math.floor(S.coins/S.cfg.price);
   document.querySelectorAll('[data-buy]').forEach(b=>{b.disabled=nb<1;b.textContent=nb>0?'Buy max ('+nb+')':'Buy max'});

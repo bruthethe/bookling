@@ -72,3 +72,5 @@ textarea{width:100%;height:90px;font:12px monospace;background:var(--bg);color:v
 #streakTxt{font-size:18px}
 .bookp{margin:12px 0 4px}
 #rules{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin:12px 0 8px}
+.chk input{width:auto;margin:0}

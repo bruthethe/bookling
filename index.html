@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Bookling</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -92,8 +92,12 @@
   </div>
   <div class="card">
     <h2>Sprites</h2>
-    <small>Pick GIF or PNG files named by dex number (<b>1.gif</b>, <b>2.gif</b>…). One or many, and you can add more later. A ZIP also works. Creatures without a sprite use the original placeholder art.</small>
-    <p><input id="spIn" type="file" multiple accept=".gif,.png,.webp,.zip,image/*"></p>
+    <small>By default, each creature's sprite is fetched from the open PokeAPI/sprites project when your pet reaches it, and kept in this browser so it works offline. Without a sprite, a creature shows original placeholder art. Fetching only contacts raw.githubusercontent.com (and jsDelivr as a backup) and sends no personal data.</small>
+    <label class="chk"><input id="remoteOn" type="checkbox"> Load sprites automatically</label>
+    <p><button id="dlAll" class="sec full">Download all sprites for offline</button></p>
+    <small id="dlInfo"></small>
+    <label>Or use your own files (they take priority). Name them by dex number (<b>1.gif</b>, <b>25.png</b>…), or pick a ZIP of them.</label>
+    <input id="spIn" type="file" multiple accept=".gif,.png,.webp,.zip,image/*">
     <small id="spInfo"></small>
     <label>Badges: files 1 to 8, in the order they appear in the Dex</label>
     <input id="bdIn" type="file" multiple accept=".png,.gif,.webp,image/*">

@@ -1,4 +1,4 @@
-import {SP} from './sprites.js';
+import {getSprite} from './sprites.js';
 
 // Theme: app colours come from the current sprite
 let themeKey='';
@@ -36,6 +36,6 @@ export function themeFromSprite(url,id){
 }
 // Re-theme only when the shown creature or its sprite changed
 export function applyTheme(id){
-  const tk=id+(SP[id]?'s'+SP[id]:'p');
-  if(tk!==themeKey){themeKey=tk;SP[id]?themeFromSprite(SP[id],id):setTheme((id*47)%360,(id*47+40)%360)}
+  const u=getSprite(id),tk=id+(u?'s'+u:'p');
+  if(tk!==themeKey){themeKey=tk;u?themeFromSprite(u,id):setTheme((id*47)%360,(id*47+40)%360)}
 }

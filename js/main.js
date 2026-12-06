@@ -2,7 +2,7 @@ import {S,save,exportCode,importCode,resetState} from './state.js';
 import {$,toast} from './dom.js';
 import {render,showPack} from './ui.js';
 import {gain,buyMax,finishBook,eat,migrateStreak} from './economy.js';
-import {loadSprites,importSprites,importBadges} from './sprites.js';
+import {loadSprites,importSprites,importBadges,onSpritesChange,downloadAll} from './sprites.js';
 
 // Reading
 $('addPages').onclick=()=>{const n=parseInt($('pages').value);if(!n||n<1)return;gain(n,S.cfg.page,'pages','pages');$('pages').value='';save();render()};
@@ -46,5 +46,14 @@ $('spIn').onchange=async e=>{
   catch(err){toast('Import failed')}
   e.target.value='';render();
 };
+
+$('remoteOn').onchange=e=>{S.remote=e.target.checked;save();render()};
+$('dlAll').onclick=async()=>{
+  const b=$('dlAll');b.disabled=true;
+  const n=await downloadAll(h=>{$('dlInfo').textContent='Downloading… '+h+' / 151'});
+  $('dlInfo').textContent=n===151?'All 151 sprites saved on this device.':n+' / 151 saved. Some failed, check your connection and try again.';
+  b.disabled=false;render();
+};
+let frame=0;onSpritesChange(()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()})});
 
 migrateStreak();render();loadSprites().then(render);setInterval(render,60000);

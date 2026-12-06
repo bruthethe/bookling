@@ -1,7 +1,7 @@
 // Game state: a single object S, mutated in place so every module sees the same reference.
 import {LINES} from './data.js';
 export const KEY='bookling-v1';
-export const DEF={coins:0,berries:0,gold:0,crystal:0,pity:0,streak:0,lastDay:'',grace:0,books:0,line:0,level:1,xp:0,hunger:80,last:Date.now(),pages:0,chaps:0,log:[],done:[],cfg:{page:1,chap:10,price:5,xp:10,book:50}};
+export const DEF={coins:0,berries:0,gold:0,crystal:0,pity:0,streak:0,lastDay:'',grace:0,books:0,line:0,level:1,xp:0,hunger:80,last:Date.now(),pages:0,chaps:0,log:[],done:[],remote:true,cfg:{page:1,chap:10,price:5,xp:10,book:50}};
 
 export const S={};
 
@@ -35,7 +35,7 @@ function sanitize(raw){
     pity:int(r.pity,D.pity,0,49),streak:int(r.streak,D.streak,0,1e5),lastDay:DATE.test(r.lastDay)?r.lastDay:'',grace:int(r.grace,D.grace,0,1),
     books:int(r.books,D.books,0,1e6),line,level:int(r.level,D.level,1,maxLv),xp:int(r.xp,D.xp,0,1e6),
     hunger:int(r.hunger,D.hunger,0,100),last:num(r.last,Date.now(),0,Date.now()),pages:int(r.pages,D.pages,0,1e9),chaps:int(r.chaps,D.chaps,0,1e9),
-    log,done,
+    log,done,remote:r.remote!==false,
     cfg:{page:num(c.page,D.cfg.page,0,1e6),chap:num(c.chap,D.cfg.chap,0,1e6),price:int(c.price,D.cfg.price,1,1e6),xp:int(c.xp,D.cfg.xp,1,1e6),book:int(c.book,D.cfg.book,0,1e6)}
   };
 }
