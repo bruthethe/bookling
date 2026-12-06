@@ -1,0 +1,21 @@
+# Backups and local files
+*.bak*.html
+*.bak
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+.claude/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Never commit sprite art (Nintendo property)
+sprites/
+*.gif
+!icons/**
+!docs/**
+
+# Original handoff has private links; a cleaned copy goes to docs/ later
+HANDOFF.md
