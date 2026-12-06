@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Bookling</title>
+<meta name="theme-color" content="#e4572e">
+<meta name="description" content="Read books and manga to feed and evolve your virtual pet.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -104,7 +109,13 @@
     <small id="bdInfo"></small>
   </div>
   <div class="card">
+    <h2>Install</h2>
+    <small>Bookling works as an installed app, with its own icon, full screen and offline use. <b>Android (Chrome):</b> menu ⋮ → Install app (or Add to Home screen). <b>iPhone (Safari):</b> Share → Add to Home Screen. <b>Desktop (Chrome/Edge):</b> the install icon in the address bar.</small>
+    <p><button id="installBtn" class="full" hidden>Install app</button></p>
+  </div>
+  <div class="card">
     <h2>Backup</h2>
+    <small id="persistInfo"></small>
     <small>Your progress is saved only in this browser. Copy the code below to keep it somewhere safe, or paste a code and press Import to restore it. Sprites are not included in the code.</small>
     <p><textarea id="bk"></textarea></p>
     <div class="row"><button class="sec" id="exp">Generate code</button><button class="sec" id="imp">Import</button></div>

@@ -2,6 +2,7 @@ import {S,save,exportCode,importCode,resetState} from './state.js';
 import {$,toast} from './dom.js';
 import {render,showPack} from './ui.js';
 import {gain,buyMax,finishBook,eat,migrateStreak} from './economy.js';
+import {initPwa} from './pwa.js';
 import {loadSprites,importSprites,importBadges,onSpritesChange,downloadAll} from './sprites.js';
 
 // Reading
@@ -56,4 +57,5 @@ $('dlAll').onclick=async()=>{
 };
 let frame=0;onSpritesChange(()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()})});
 
+initPwa();
 migrateStreak();render();loadSprites().then(render);setInterval(render,60000);
