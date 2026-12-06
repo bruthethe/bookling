@@ -22,6 +22,6 @@ jobs:
       - name: Leak check on the whole tree
         run: node scripts/check-secrets.mjs --all
       - name: gitleaks over the full history
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
