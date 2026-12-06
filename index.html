@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leitor Tamagotchi 151</title>
+<title>Bookling</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header>
-  <b id="title">Leitor 151</b>
+  <b id="title">Bookling</b>
   <span><span class="chip" id="coins">🪙 0</span> <span class="chip" id="berries">🍓 0</span></span>
 </header>
 <div id="toast"></div>
@@ -23,21 +23,21 @@
     </div>
     <div class="meta"><span>XP</span><span id="xpTxt"></span></div>
     <div class="bar"><i id="xpBar"></i></div>
-    <div class="meta"><span>Fome</span><span id="hgTxt"></span></div>
+    <div class="meta"><span>Hunger</span><span id="hgTxt"></span></div>
     <div class="bar h"><i id="hgBar"></i></div>
-    <p style="margin:14px 0 0"><button id="feed" style="width:100%" aria-label="Dar berry">🍓</button></p>
+    <p style="margin:14px 0 0"><button id="feed" style="width:100%" aria-label="Feed a berry">🍓</button></p>
     <div class="row" id="rareRow" style="margin-top:8px;display:none">
-      <button class="sec" id="feedGold" aria-label="Dar berry dourada"></button>
-      <button class="sec" id="feedCrystal" aria-label="Dar berry cristal"></button>
+      <button class="sec" id="feedGold" aria-label="Feed a golden berry"></button>
+      <button class="sec" id="feedCrystal" aria-label="Feed a crystal berry"></button>
     </div>
     <small id="rareInfo"></small>
     <small id="feedInfo"></small>
   </div>
   <div class="card">
-    <h2>Feirinha</h2>
+    <h2>Berry stand</h2>
     <div class="stall" aria-hidden="true"><span>🍓</span><span>🫐</span><span>🍒</span><span>🍇</span><span>🍓</span><span>🫐</span><span>🍒</span></div>
     <div class="row">
-      <button class="sec" data-buy="max">Comprar máx.</button>
+      <button class="sec" data-buy="max">Buy max</button>
     </div>
     <div id="packRes" style="margin-top:10px"></div>
   </div>
@@ -45,74 +45,74 @@
 
 <section id="tab-read" hidden>
   <div class="card">
-    <h2>Sequência</h2>
+    <h2>Streak</h2>
     <b id="streakTxt" style="font-size:18px"></b><br>
     <small id="streakSub"></small>
-    <p style="margin:12px 0 4px"><button id="bookBtn" class="sec" style="width:100%">Terminei um livro</button></p>
+    <p style="margin:12px 0 4px"><button id="bookBtn" class="sec" style="width:100%">I finished a book</button></p>
     <small id="bookInfo"></small>
   </div>
   <div class="card">
-    <h2>Registrar leitura</h2>
-    <label>Páginas de livro lidas</label>
-    <div class="row"><input id="pages" type="number" min="1" inputmode="numeric" placeholder="ex: 30"><button id="addPages" style="flex:0 0 auto">Ganhar</button></div>
-    <label>Capítulos de mangá lidos</label>
-    <div class="row"><input id="chaps" type="number" min="1" inputmode="numeric" placeholder="ex: 3"><button id="addChaps" style="flex:0 0 auto">Ganhar</button></div>
+    <h2>Log reading</h2>
+    <label>Book pages read</label>
+    <div class="row"><input id="pages" type="number" min="1" inputmode="numeric" placeholder="e.g. 30"><button id="addPages" style="flex:0 0 auto">Earn</button></div>
+    <label>Manga chapters read</label>
+    <div class="row"><input id="chaps" type="number" min="1" inputmode="numeric" placeholder="e.g. 3"><button id="addChaps" style="flex:0 0 auto">Earn</button></div>
     <small id="rateInfo"></small>
   </div>
-  <div class="card"><h2>Histórico</h2><div id="log"></div></div>
+  <div class="card"><h2>History</h2><div id="log"></div></div>
 </section>
 
 <section id="tab-dex" hidden>
   <div class="card">
-    <h2>Insígnias <span id="badgeCount"></span></h2>
+    <h2>Badges <span id="badgeCount"></span></h2>
     <div class="bdg" id="badges"></div>
-    <small>Cada insígnia vem ao completar a linha que termina no Pokémon indicado.</small>
+    <small>Each badge is earned by completing the line that ends at the indicated dex number.</small>
   </div>
   <div class="card">
-    <h2>Pokédex <span id="dexCount"></span></h2>
+    <h2>Dex <span id="dexCount"></span></h2>
     <div class="grid" id="dexGrid"></div>
-    <small>✓ = já passou por ele. Borda escura = o atual. Apagado = ainda não chegou.</small>
+    <small>✓ = already passed through it. Dark border = the current one. Faded = not reached yet.</small>
   </div>
 </section>
 
 <section id="tab-cfg" hidden>
   <div class="card">
-    <h2>Como funciona</h2>
+    <h2>How it works</h2>
     <ul id="rules" style="margin:0;padding-left:18px;font-size:14px;line-height:1.5"></ul>
   </div>
   <div class="card">
-    <h2>Economia</h2>
-    <label>Moedas por página de livro</label><input id="cPage" type="number" min="0" step="0.1">
-    <label>Moedas por capítulo de mangá</label><input id="cChap" type="number" min="0" step="0.1">
-    <label>Preço de uma berry</label><input id="cPrice" type="number" min="1">
-    <label>XP por berry</label><input id="cXp" type="number" min="1">
-    <label>Moedas por livro terminado</label><input id="cBook" type="number" min="0">
-    <p><button id="saveCfg" style="width:100%">Salvar</button></p>
+    <h2>Economy</h2>
+    <label>Coins per book page</label><input id="cPage" type="number" min="0" step="0.1">
+    <label>Coins per manga chapter</label><input id="cChap" type="number" min="0" step="0.1">
+    <label>Price of one berry</label><input id="cPrice" type="number" min="1">
+    <label>XP per berry</label><input id="cXp" type="number" min="1">
+    <label>Coins per finished book</label><input id="cBook" type="number" min="0">
+    <p><button id="saveCfg" style="width:100%">Save</button></p>
   </div>
   <div class="card">
     <h2>Sprites</h2>
-    <small>Escolha os GIFs ou PNGs nomeados pelo número da dex (<b>1.gif</b>, <b>2.gif</b>…). Pode ser 1 só ou vários, e pode ir somando depois. Também aceita um ZIP. Quem não tem sprite fica com o monstrinho provisório.</small>
+    <small>Pick GIF or PNG files named by dex number (<b>1.gif</b>, <b>2.gif</b>…). One or many, and you can add more later. A ZIP also works. Creatures without a sprite use the original placeholder art.</small>
     <p><input id="spIn" type="file" multiple accept=".gif,.png,.webp,.zip,image/*"></p>
     <small id="spInfo"></small>
-    <label>Insígnias: arquivos 1 a 8, na ordem em que aparecem na Dex</label>
+    <label>Badges: files 1 to 8, in the order they appear in the Dex</label>
     <input id="bdIn" type="file" multiple accept=".png,.gif,.webp,image/*">
     <small id="bdInfo"></small>
   </div>
   <div class="card">
     <h2>Backup</h2>
-    <small>O progresso fica salvo só neste navegador. Copie o código abaixo para guardar ou colar em outro lugar.</small>
+    <small>Your progress is saved only in this browser. Copy the code below to keep it somewhere safe, or paste a code and press Import to restore it. Sprites are not included in the code.</small>
     <p><textarea id="bk"></textarea></p>
-    <div class="row"><button class="sec" id="exp">Gerar código</button><button class="sec" id="imp">Importar</button></div>
-    <p><button class="sec" id="reset" style="width:100%">Recomeçar do zero</button></p>
+    <div class="row"><button class="sec" id="exp">Generate code</button><button class="sec" id="imp">Import</button></div>
+    <p><button class="sec" id="reset" style="width:100%">Start over</button></p>
   </div>
 </section>
 </main>
 
 <nav>
-  <button data-t="pet" class="on">Bichinho</button>
-  <button data-t="read">Ler</button>
+  <button data-t="pet" class="on">Pet</button>
+  <button data-t="read">Read</button>
   <button data-t="dex">Dex</button>
-  <button data-t="cfg">Ajustes</button>
+  <button data-t="cfg">Settings</button>
 </nav>
 
 <script type="module" src="js/main.js"></script>

@@ -12,52 +12,54 @@ export function render(){
   const finished=S.done.length>=LINES.length;
   $('petArt').innerHTML=SP[id]?'<img class="sp" alt="" src="'+SP[id]+'">':art(id,st);
   applyTheme(id);
-  $('spInfo').textContent=Object.keys(SP).length+' de 151 sprites carregados'+(dbOk?'':' (sem armazenamento: valem só até fechar)');
-  $('petName').textContent='Nível '+S.level;
+  $('spInfo').textContent=Object.keys(SP).length+' of 151 sprites loaded'+(dbOk?'':' (no storage: kept only until you close)');
+  $('petName').textContent='Level '+S.level;
   const nextEv=info.ev[st];
-  $('petSub').textContent=nextEv?'Evolui no nível '+nextEv:'Forma final';
+  $('petSub').textContent=nextEv?'Evolves at level '+nextEv:'Final form';
   const need=xpNeed(S.level);
   $('xpTxt').textContent=S.xp+' / '+need;$('xpBar').style.width=(S.xp/need*100)+'%';
-  $('hgTxt').textContent=S.hunger+'%'+(S.hunger<50?' · com fome (sem XP)':'');
+  $('hgTxt').textContent=S.hunger+'%'+(S.hunger<50?' · hungry (no XP)':'');
   $('hgBar').style.width=S.hunger+'%';
   $('coins').textContent='🪙 '+Math.floor(S.coins);$('berries').textContent='🍓 '+S.berries;
   $('feed').disabled=S.berries<1||finished;
-  $('feedInfo').textContent=finished?'Pokédex completa! 🏆':'';
-  $('rateInfo').textContent='Total lido: '+S.pages+' págs, '+S.chaps+' caps.';
+  $('feedInfo').textContent=finished?'Dex complete! 🏆':'';
+  $('rateInfo').textContent='Total read: '+S.pages+' pages, '+S.chaps+' chapters.';
   const dv=daysSince(),sn=streakToday(),shown=(dv===null||dv>2||(dv===2&&S.grace<1))?0:S.streak;
-  $('streakTxt').textContent=shown+(shown===1?' dia seguido':' dias seguidos');
-  $('streakSub').textContent='Bônus de hoje: +'+Math.round((streakMult(sn)-1)*100)+'%'+(dv===0?' (já leu hoje)':' (leia hoje para manter)')+(S.grace>0?' · 1 dia de graça guardado':'');
-  $('bookInfo').textContent='Livros terminados: '+(S.books||0);
+  $('streakTxt').textContent=shown+(shown===1?' day in a row':' days in a row');
+  $('streakSub').textContent="Today's bonus: +"+Math.round((streakMult(sn)-1)*100)+'%'+(dv===0?' (already read today)':' (read today to keep it)')+(S.grace>0?' · 1 grace day saved':'');
+  $('bookInfo').textContent='Books finished: '+(S.books||0);
   const hasR=S.gold>0||S.crystal>0,canR=S.hunger>=50&&!finished;
   $('rareRow').style.display=hasR?'flex':'none';
   $('feedGold').textContent='✨ ×'+S.gold;$('feedGold').disabled=S.gold<1||!canR;
   $('feedCrystal').textContent='💎 ×'+S.crystal;$('feedCrystal').disabled=S.crystal<1||!canR;
-  $('rareInfo').textContent=hasR&&S.hunger<50?'Berries raras só com fome de 50% ou mais.':'';
+  $('rareInfo').textContent=hasR&&S.hunger<50?'Rare berries need hunger of 50% or more.':'';
   const hPh=60/HUNGER_MIN;
-  $('rules').innerHTML='<li><b>Moedas:</b> 1 página = '+S.cfg.page+' · 1 capítulo de mangá = '+S.cfg.chap+'.</li>'
-   +'<li><b>Berry:</b> custa '+S.cfg.price+' moedas e dá '+S.cfg.xp+' XP.</li>'
-   +'<li><b>Fome:</b> vai de 0 a 100%. Cai 1 ponto a cada '+HUNGER_MIN+' min ('+hPh+' por hora), mesmo com o app fechado. De 100% até 50% leva '+(50*HUNGER_MIN/60)+' h, e até 0% leva '+(100*HUNGER_MIN/60)+' h.</li>'
-   +'<li><b>Comer:</b> cada berry restaura 25 de fome. Com a fome abaixo de 50%, a berry só mata a fome e não dá XP. Fome zerada não tem outro castigo.</li>'
-   +'<li><b>Sequência:</b> cada dia seguido com leitura registrada dá +5% nas moedas de leitura a partir do 2º dia, até +50% no 11º. A cada 7 dias seguidos você guarda 1 dia de graça, que cobre um dia sem ler. Sem graça, pular um dia zera a sequência.</li>'
-   +'<li><b>Livro terminado:</b> +'+S.cfg.book+' moedas e uma berry grátis com chance maior de ser rara (40% dourada, 10% cristal).</li>'
-   +'<li><b>Berries raras:</b> cada berry comprada pode vir dourada ✨ (8%, vale 2× o XP) ou cristal 💎 (1,5%, vale 5× o XP). Depois de 50 sem raro, a próxima vem garantida. As raras só podem ser dadas com fome de 50% ou mais.</li>'
-   +'<li><b>Insígnias:</b> 8 no total, ganhas ao completar a linha que termina nos Pokémon #18, #38, #57, #76, #94, #112, #132 e #151.</li>'
-   +'<li><b>Nível:</b> subir do nível N custa '+'6 + 2×N de XP.</li>'
-   +'<li><b>Evolução:</b> 3 estágios evoluem nos níveis 16 e 32 (máx. 40). 2 estágios evoluem no 15 (máx. 30). Sem evolução, máx. 20. Ao completar a linha, entra o próximo Pokémon.</li>';
-  $('log').innerHTML=S.log.slice(0,15).map(l=>'<div class="log">'+l+'</div>').join('')||'<small>Nada ainda.</small>';
+  $('rules').innerHTML='<li><b>Coins:</b> 1 page = '+S.cfg.page+' · 1 manga chapter = '+S.cfg.chap+'.</li>'
+   +'<li><b>Berry:</b> costs '+S.cfg.price+' coins and gives '+S.cfg.xp+' XP.</li>'
+   +'<li><b>Hunger:</b> goes from 0 to 100%. Drops 1 point every '+HUNGER_MIN+' min ('+hPh+' per hour), even with the app closed. From 100% to 50% takes '+(50*HUNGER_MIN/60)+' h, and to 0% takes '+(100*HUNGER_MIN/60)+' h.</li>'
+   +'<li><b>Eating:</b> each berry restores 25 hunger. Below 50% hunger a berry only feeds the pet and gives no XP. Zero hunger has no other penalty.</li>'
+   +'<li><b>Streak:</b> each day in a row with logged reading gives +5% reading coins from the 2nd day, up to +50% on the 11th. Every 7 days in a row you keep 1 grace day, which covers one day without reading. Without a grace day, skipping a day resets the streak.</li>'
+   +'<li><b>Finished book:</b> +'+S.cfg.book+' coins and a free berry with a better chance of being rare (40% golden, 10% crystal).</li>'
+   +'<li><b>Rare berries:</b> every berry you buy can turn out golden ✨ (8%, worth 2× XP) or crystal 💎 (1.5%, worth 5× XP). After 50 without a rare one, the next is guaranteed. Rare berries can only be fed at 50% hunger or more.</li>'
+   +'<li><b>Badges:</b> 8 in total, earned by completing the line that ends at dex #18, #38, #57, #76, #94, #112, #132 and #151.</li>'
+   +'<li><b>Level:</b> leveling up from level N costs 6 + 2×N XP.</li>'
+   +'<li><b>Evolution:</b> 3-stage lines evolve at levels 16 and 32 (max 40). 2-stage lines evolve at 15 (max 30). No evolution: max 20. When a line is complete, the next creature arrives.</li>';
+  const rows=S.log.slice(0,15).map(l=>{const d=document.createElement('div');d.className='log';d.textContent=(l.d?new Date(l.d+'T00:00:00').toLocaleDateString()+' · ':'')+l.t;return d});
+  if(!rows.length){const e=document.createElement('small');e.textContent='Nothing yet.';rows.push(e)}
+  $('log').replaceChildren(...rows);
   $('dexCount').textContent='('+(S.done.reduce((a,i)=>a+LINES[i].length,0)+(finished?0:st+1))+'/151)';
   $('badges').innerHTML=BADGE_ENDS.map((e,i)=>'<div class="bd'+(badgeGot(e)?'':' off')+'">'+(BSP[i+1]?'<img alt="" src="'+BSP[i+1]+'">':'<svg viewBox="0 0 44 44"><g fill="hsl('+(45*i+10)+',70%,55%)">'+BSHAPES[i]+'</g><circle cx="22" cy="22" r="5" fill="#fff" fill-opacity=".55"/></svg>')+'<span>#'+e+'</span></div>').join('');
-  $('bdInfo').textContent=Object.keys(BSP).length+' de 8 insígnias carregadas';
+  $('bdInfo').textContent=Object.keys(BSP).length+' of 8 badges loaded';
   $('badgeCount').textContent='('+badgeCount()+'/8)';
   $('dexGrid').innerHTML=LINES.map((ln,i)=>{const dn=S.done.includes(i),cur=i===S.line&&!finished;return ln.map((n,j)=>{const c=dn?'got':cur?(j<st?'got':j===st?'now':'lock'):'lock';return SP[n]?'<div class="dx '+c+'"><img alt="" src="'+SP[n]+'"></div>':'<div class="dx ns '+(c==='lock'?'':c)+'">'+n+'</div>'}).join('')}).join('');
   $('cPage').value=S.cfg.page;$('cChap').value=S.cfg.chap;$('cPrice').value=S.cfg.price;$('cXp').value=S.cfg.xp;$('cBook').value=S.cfg.book;
   const nb=Math.floor(S.coins/S.cfg.price);
-  document.querySelectorAll('[data-buy]').forEach(b=>{b.disabled=nb<1;b.textContent=nb>0?'Comprar máx. ('+nb+')':'Comprar máx.'});
+  document.querySelectorAll('[data-buy]').forEach(b=>{b.disabled=nb<1;b.textContent=nb>0?'Buy max ('+nb+')':'Buy max'});
 }
 
 export function showPack(q,c){
-  $('packRes').innerHTML='<div class="pk"><span>'+q+' comprada'+(q>1?'s':'')+'</span>'
+  $('packRes').innerHTML='<div class="pk"><span>'+q+' bought'+'</span>'
    +(c.common?'<span>🍓 ×'+c.common+'</span>':'')
-   +(c.gold?'<span class="g">✨ dourada ×'+c.gold+'</span>':'')
-   +(c.crystal?'<span class="c">💎 cristal ×'+c.crystal+'</span>':'')+'</div>';
+   +(c.gold?'<span class="g">✨ golden ×'+c.gold+'</span>':'')
+   +(c.crystal?'<span class="c">💎 crystal ×'+c.crystal+'</span>':'')+'</div>';
 }

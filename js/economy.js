@@ -13,7 +13,7 @@ export const xpNeed=l=>6+l*2;
 export const badgeGot=e=>S.done.includes(LINES.findIndex(l=>l[l.length-1]===e));
 export const badgeCount=()=>BADGE_ENDS.filter(badgeGot).length;
 
-export function addLog(t){S.log.unshift(new Date().toLocaleDateString('pt-BR')+' · '+t)}
+export function addLog(t,k=''){S.log.unshift({d:dayStr(new Date()),k,t})}
 
 // Day streak
 const dayStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -29,7 +29,7 @@ function touchStreak(){
 }
 export function migrateStreak(){
   const ds=new Set();
-  (S.log||[]).forEach(l=>{const m=l.match(/^(\d{2})\/(\d{2})\/(\d{4}) · \+\d+ (páginas|capítulos)/);if(m)ds.add(m[3]+'-'+m[2]+'-'+m[1])});
+  (S.log||[]).forEach(l=>{if((l.k==='pages'||l.k==='chaps')&&l.d)ds.add(l.d)});
   if(!ds.size)return;
   const arr=[...ds].sort();let n=1;
   for(let i=arr.length-1;i>0;i--){if(dayNum(arr[i])-dayNum(arr[i-1])===1)n++;else break}
@@ -41,8 +41,8 @@ export function migrateStreak(){
 export function gain(n,rate,label,key){
   touchStreak();const m=streakMult(S.streak),g=Math.round(n*rate*m);
   S.coins+=g;S[key]+=n;
-  addLog('+'+n+' '+label+' → '+g+' moedas'+(m>1?' (sequência +'+Math.round((m-1)*100)+'%)':''));
-  toast('+'+g+' moedas 🪙');
+  addLog('+'+n+' '+label+' → '+g+' coins'+(m>1?' (streak +'+Math.round((m-1)*100)+'%)':''),key);
+  toast('+'+g+' coins 🪙');
 }
 
 // Berries: a roll on every purchase
@@ -61,8 +61,8 @@ export function buyMax(){
 export function finishBook(){
   S.books=(S.books||0)+1;S.coins+=S.cfg.book;
   const k=rollOne(.1,.4);S[KEYS[k]]++;
-  addLog('Terminei um livro → +'+S.cfg.book+' moedas'+(k==='common'?'':k==='gold'?' e uma berry dourada':' e uma berry cristal'));
-  toast('Livro terminado! +'+S.cfg.book+' moedas'+(k==='common'?' e 1 berry 🍓':k==='gold'?' e uma berry ✨ dourada':' e uma berry 💎 cristal'));
+  addLog('Finished a book → +'+S.cfg.book+' coins'+(k==='common'?'':k==='gold'?' and a golden berry':' and a crystal berry'));
+  toast('Book finished! +'+S.cfg.book+' coins'+(k==='common'?' and 1 berry 🍓':k==='gold'?' and a ✨ golden berry':' and a 💎 crystal berry'));
 }
 
 // Feed the pet. Returns false when nothing happened.
@@ -74,7 +74,7 @@ export function eat(kind){
   else{if(S[kind]<1||S.hunger<50)return false;S[kind]--}
   const faint=S.hunger<50;
   S.hunger=Math.min(100,S.hunger+25);
-  if(faint)toast('Com fome demais: a berry só matou a fome, sem XP');
+  if(faint)toast('Too hungry: the berry only fed the pet, no XP');
   else S.xp+=S.cfg.xp*m;
   levelUp();
   return true;
@@ -87,12 +87,12 @@ function levelUp(){
     S.xp-=xpNeed(S.level);
     if(S.level>=info.max){ // end of the line: next creature
       const bb=badgeCount();S.done.push(S.line);
-      if(S.line<LINES.length-1){S.line++;S.level=1;S.xp=0;toast('🎉 Linha completa! Novo bichinho apareceu.');addLog('Linha '+S.line+' completa')}
-      else{S.xp=0;toast('🏆 Pokédex completa!')}
-      {const nb=badgeCount();if(nb>bb)toast('Insígnia '+nb+' conquistada! Linha completa.')}
+      if(S.line<LINES.length-1){S.line++;S.level=1;S.xp=0;toast('🎉 Line complete! A new pet appeared.');addLog('Line '+S.line+' complete')}
+      else{S.xp=0;toast('🏆 Dex complete!')}
+      {const nb=badgeCount();if(nb>bb)toast('Badge '+nb+' earned! Line complete.')}
       return;
     }
     S.level++;
-    if(stageOf()>before)toast('✨ Evoluiu! Nível '+S.level);else toast('⬆️ Nível '+S.level);
+    if(stageOf()>before)toast('✨ Evolved! Level '+S.level);else toast('⬆️ Level '+S.level);
   }
 }

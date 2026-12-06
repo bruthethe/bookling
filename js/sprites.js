@@ -2,7 +2,7 @@
 export const SP={},BSP={};
 export let dbOk=true;
 
-function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('leitor-sprites',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('bookling-sprites',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 export async function loadSprites(){
   try{
     const db=await idb(),st=db.transaction('s').objectStore('s');
