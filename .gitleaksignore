@@ -1,0 +1,4 @@
+# False positives: the "generic-api-key" rule fires on `const KEY='...'`, which is the
+# name of the localStorage entry that holds the game state. It is not a secret.
+6e6c08a459896fcd3c34bcfe5de666e8233adc29:tamagotchi.html:generic-api-key:195
+5342a00d4de81f0e4d5c0a3e40ec5532304cd8c3:js/state.js:generic-api-key:2
