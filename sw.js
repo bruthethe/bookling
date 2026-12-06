@@ -1,7 +1,7 @@
 // Bookling service worker: makes the app shell work offline.
 // Strategy: network first (so updates are never stale or half-mixed), cache as the offline fallback.
 // Sprites are not handled here: they live in IndexedDB. Only same-origin GETs are touched.
-const CACHE = 'bookling-shell-v1';
+const CACHE = 'bookling-shell-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/main.js', 'js/state.js', 'js/data.js', 'js/dom.js', 'js/economy.js', 'js/sprites.js',
@@ -12,7 +12,7 @@ const SHELL = [
 const NETWORK_TIMEOUT_MS = 4000;
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -36,7 +36,9 @@ async function networkFirst(req) {
   const fallback = () => cache.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' ? cache.match('index.html') : undefined));
   try {
     const res = await Promise.race([
-      fetch(req),
+      // 'no-cache' = always revalidate with the server (a cheap 304 when nothing changed), so the
+      // browser's own HTTP cache (GitHub Pages sends max-age=600) can't serve an old file.
+      fetch(req, { cache: 'no-cache' }),
       new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), NETWORK_TIMEOUT_MS)),
     ]);
     if (res && res.ok) cache.put(req, res.clone());

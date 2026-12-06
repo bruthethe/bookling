@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-06
+
+### Added
+- Copy button for the backup code, and "Generate code" now copies it automatically. Both buttons show a "Copied ✓" confirmation.
+
+### Changed
+- Settings reorganized: Install comes first, and Economy, Sprites, Backup and How it works are collapsible sections.
+
+### Fixed
+- Updates could take a while to show up: the service worker now always revalidates files with the server instead of trusting the browser's HTTP cache (GitHub Pages keeps files for 10 minutes).
+
 ## [0.1.0] - first public version
 
 ### Added
