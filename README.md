@@ -65,11 +65,11 @@ Good to know:
 
 Bookling is an **unofficial fan project**. It is not affiliated with, endorsed by or connected to Nintendo, Creatures Inc., GAME FREAK inc. or The Pokémon Company. Pokémon and its characters are trademarks of their respective owners.
 
-**This repository contains no Pokémon artwork.** By default, when your pet reaches a creature, the app fetches that creature's sprite from the open [PokeAPI/sprites](https://github.com/PokeAPI/sprites) project (via `raw.githubusercontent.com`, with jsDelivr as a backup) and stores it in your browser so it works offline. Only the creatures your pet has reached are fetched, unless you press **Download all sprites for offline**.
+**The app's source code contains no Pokémon artwork.** The only exception is the four screenshots in `docs/screenshots`, which show a sprite so you can see what the app looks like. By default, when your pet reaches a creature, the app fetches that creature's sprite from the open [PokeAPI/sprites](https://github.com/PokeAPI/sprites) project (via `raw.githubusercontent.com`, with jsDelivr as a backup) and stores it in your browser so it works offline. Only the creatures your pet has reached are fetched, unless you press **Download all sprites for offline**.
 
 - Don't want any fetching? Turn off **Load sprites automatically** in Settings. Creatures then use original placeholder art drawn by the app.
 - Prefer your own art? In Settings you can import image files named by dex number (`1.gif`, `25.png`, ...) or a ZIP of them. Your files take priority over downloaded ones.
-- If you fork this project, please keep it that way and don't commit third-party artwork.
+- If you fork this project, please don't commit third-party artwork to the code. Retake the screenshots with the placeholder art (turn off automatic sprite loading) if you want to stay clear of it.
 
 ## Privacy
 

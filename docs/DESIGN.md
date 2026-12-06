@@ -58,7 +58,7 @@ Plain ES modules, no build, no framework. State is one object `S` that every mod
 
 ## Decisions worth knowing
 
-- **No sprites in the repo.** They are third-party artwork. The app fetches them from the open PokeAPI/sprites project at run time, pinned to a commit, and stores them locally.
+- **No sprites in the code.** They are third-party artwork (the README screenshots are the one deliberate exception). The app fetches them from the open PokeAPI/sprites project at run time, pinned to a commit, and stores them locally.
 - **raw.githubusercontent.com first, jsDelivr as fallback.** jsDelivr answers 403 for some files of that (very large) repository, so it can't be the only source.
 - **Network-first service worker.** Updates are never served stale and files can't end up half old, half new. The cache is only the offline fallback.
 - **Strict CSP, no inline anything.** This is why styles live in CSS classes and the sprite hosts are listed explicitly in `connect-src`.
