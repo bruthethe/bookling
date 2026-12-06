@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-06
+
 ### Added
 - Evolution animation: the creature flashes white faster and faster, then the new form fades in with a pop, a burst of stars and the app colours shifting to match. With "reduce motion" on in the system, a calm cross-fade plays instead (no flashing, no stars).
 
