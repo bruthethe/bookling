@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ideas and suggestions
+    url: https://github.com/bruthethe/bookling/discussions
+    about: Share ideas and questions in Discussions.
+  - name: Security problem
+    url: https://github.com/bruthethe/bookling/security/advisories/new
+    about: Please report vulnerabilities privately.

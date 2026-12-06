@@ -1,0 +1,31 @@
+name: Close outside pull requests
+
+# This project does not take code contributions. pull_request_target is used ONLY to comment and
+# close: it never checks out or runs code from the pull request, and uses no secrets.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  close:
+    if: >-
+      github.event.pull_request.author_association != 'OWNER' &&
+      github.event.pull_request.author_association != 'MEMBER' &&
+      github.event.pull_request.author_association != 'COLLABORATOR' &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const number = context.payload.pull_request.number;
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: number,
+              body: "Thanks for the interest! This is a hobby project and I don't accept pull requests, so I'm closing this one. You're welcome to fork it (MIT) and make it your own. Ideas go in Discussions and bug reports in Issues. See CONTRIBUTING.md."
+            });
+            await github.rest.pulls.update({ owner, repo, pull_number: number, state: 'closed' });

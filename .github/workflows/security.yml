@@ -1,0 +1,26 @@
+name: Security checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  leaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Same check as the local pre-commit hook, so a skipped hook (--no-verify) is still caught.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Leak check on the whole tree
+        run: node scripts/check-secrets.mjs --all
+      - name: gitleaks over the full history
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
