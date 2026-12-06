@@ -46,13 +46,13 @@ There are no accounts and no server. **Your progress lives only in your browser*
 
 **Save a backup**
 1. Open **Settings → Backup**.
-2. Tap **Generate code**. A long block of text appears.
-3. Copy it and keep it somewhere safe: a notes app, a message to yourself, a password manager.
+2. Tap **Generate code**. A long block of text appears and is **copied to your clipboard automatically** (the **Copy** button copies it again).
+3. Paste it somewhere safe: a notes app, a message to yourself, a password manager.
 
 **Restore a backup**
 1. Open **Settings → Backup** on the new device or browser.
 2. Paste the code into the box.
-3. Tap **Import**.
+3. Tap **Import code**.
 
 Good to know:
 - Make a backup now and then, for example after a long reading session, and always before changing phones or clearing browser data.

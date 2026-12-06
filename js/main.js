@@ -32,7 +32,28 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 
 // Settings
 $('saveCfg').onclick=()=>{S.cfg={page:+$('cPage').value||0,chap:+$('cChap').value||0,price:Math.max(1,+$('cPrice').value||5),xp:Math.max(1,+$('cXp').value||10),book:Math.max(0,+$('cBook').value||0)};save();render();toast('Saved')};
-$('exp').onclick=()=>{$('bk').value=exportCode();$('bk').select()};
+// Copy to the clipboard; if the browser refuses, fall back to selecting the text.
+async function copyCode(){
+  const t=$('bk').value;
+  try{await navigator.clipboard.writeText(t);return true}
+  catch(e){$('bk').select();try{return document.execCommand('copy')}catch(e2){return false}}
+}
+// Show a short success state on the button itself, then restore its label.
+function flash(btn,text){
+  clearTimeout(btn._t);if(!btn.dataset.label)btn.dataset.label=btn.textContent;
+  btn.textContent=text;btn.classList.add('ok');
+  btn._t=setTimeout(()=>{btn.textContent=btn.dataset.label;btn.classList.remove('ok')},2000);
+}
+$('exp').onclick=async()=>{
+  $('bk').value=exportCode();
+  if(await copyCode()){flash($('exp'),'Copied ✓');toast('Code generated and copied')}
+  else toast('Code generated. Select it to copy.');
+};
+$('cp').onclick=async()=>{
+  if(!$('bk').value)$('bk').value=exportCode();
+  if(await copyCode()){flash($('cp'),'Copied ✓');toast('Code copied')}
+  else toast('Could not copy. Select the text to copy it.');
+};
 $('imp').onclick=()=>{try{importCode($('bk').value);render();toast('Imported')}catch(e){toast('Invalid code')}};
 $('reset').onclick=()=>{if($('reset').dataset.c){resetState();save();render();$('reset').textContent='Start over';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Are you sure? Tap again';}};
 
