@@ -101,6 +101,7 @@ js/sprites.js         sprite storage (IndexedDB) and the lazy fetcher
 js/theme.js           app colours derived from the current sprite
 js/art.js             original placeholder creature art
 js/ui.js              rendering
+js/evolve.js          evolution animation
 js/pwa.js             service worker registration, storage persistence, install button
 sw.js                 offline support (network first, cache fallback)
 manifest.webmanifest  install metadata
