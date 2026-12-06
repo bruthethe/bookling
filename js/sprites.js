@@ -100,6 +100,8 @@ async function fetchOne(id){
 }
 function pump(){while(active<4&&queue.length){const id=queue.shift();active++;fetchOne(id)}}
 
+export const isFetching=id=>pending.has(id);
+
 // Ask for sprites. Does nothing when automatic loading is off, unless forced (the download button).
 export function wantSprites(ids,force=false){
   if(!loaded||(!force&&!S.remote))return;

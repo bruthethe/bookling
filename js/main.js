@@ -1,7 +1,8 @@
 import {S,save,exportCode,importCode,resetState} from './state.js';
 import {$,toast} from './dom.js';
-import {render,showPack} from './ui.js';
-import {gain,buyMax,finishBook,eat,migrateStreak} from './economy.js';
+import {render,showPack,petMarkup} from './ui.js';
+import {gain,buyMax,finishBook,eat,migrateStreak,creature} from './economy.js';
+import {playEvolution,isEvolving} from './evolve.js';
 import {initPwa} from './pwa.js';
 import {loadSprites,importSprites,importBadges,onSpritesChange,downloadAll} from './sprites.js';
 
@@ -15,10 +16,21 @@ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{
   const r=buyMax();if(!r)return;
   showPack(r.q,r.c);save();render()});
 
-function feed(kind){
-  if(!eat(kind))return;
-  const el=$('petArt');el.classList.remove('eat');void el.offsetWidth;el.classList.add('eat');
-  save();render();
+async function feed(kind){
+  if(isEvolving())return;
+  const from=creature();
+  const r=eat(kind);if(!r)return;
+  save();
+  if(!r.evolved){
+    const el=$('petArt');el.classList.remove('eat');void el.offsetWidth;el.classList.add('eat');
+    render();return;
+  }
+  const to=creature();
+  const anim=playEvolution({fromHTML:petMarkup(from.id,from.st),toHTML:()=>petMarkup(to.id,to.st),toId:to.id});
+  render(); // numbers and bars update now; the picture waits for the animation
+  await anim;
+  toast('✨ Evolved! Level '+S.level);
+  render();
 }
 $('feed').onclick=()=>feed('common');
 $('feedGold').onclick=()=>feed('gold');

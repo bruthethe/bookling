@@ -9,6 +9,8 @@ export function tick(){const now=Date.now();const d=Math.floor((now-S.last)/(HUN
 export const lineInfo=()=>{const n=LINES[S.line].length;return n===3?{max:40,ev:[16,32]}:n===2?{max:30,ev:[15]}:{max:20,ev:[]}};
 export const stageOf=()=>{const ev=lineInfo().ev;let st=0;ev.forEach(l=>{if(S.level>=l)st++});return st};
 export const xpNeed=l=>6+l*2;
+// Which creature (dex number) and stage the pet is right now
+export const creature=()=>{const st=stageOf();return {id:LINES[S.line][st],st}};
 
 export const badgeGot=e=>S.done.includes(LINES.findIndex(l=>l[l.length-1]===e));
 export const badgeCount=()=>BADGE_ENDS.filter(badgeGot).length;
@@ -65,7 +67,8 @@ export function finishBook(){
   toast('Book finished! +'+S.cfg.book+' coins'+(k==='common'?' and 1 berry 🍓':k==='gold'?' and a ✨ golden berry':' and a 💎 crystal berry'));
 }
 
-// Feed the pet. Returns false when nothing happened.
+// Feed the pet. Returns false when nothing happened, otherwise {evolved}: true when the pet
+// changed stage within its line (the caller plays the animation and shows the toast).
 export function eat(kind){
   if(S.done.length>=LINES.length)return false;
   tick();
@@ -76,8 +79,9 @@ export function eat(kind){
   S.hunger=Math.min(100,S.hunger+25);
   if(faint)toast('Too hungry: the berry only fed the pet, no XP');
   else S.xp+=S.cfg.xp*m;
+  const line0=S.line,stage0=stageOf();
   levelUp();
-  return true;
+  return {evolved:S.line===line0&&stageOf()>stage0};
 }
 
 function levelUp(){
@@ -93,6 +97,6 @@ function levelUp(){
       return;
     }
     S.level++;
-    if(stageOf()>before)toast('✨ Evolved! Level '+S.level);else toast('⬆️ Level '+S.level);
+    if(stageOf()===before)toast('⬆️ Level '+S.level); // evolutions are announced after their animation
   }
 }

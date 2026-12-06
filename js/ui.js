@@ -2,9 +2,13 @@ import {LINES,BADGE_ENDS,BSHAPES} from './data.js';
 import {S} from './state.js';
 import {$} from './dom.js';
 import {BSP,dbOk,getSprite,wantSprites} from './sprites.js';
+import {isEvolving} from './evolve.js';
 import {art} from './art.js';
 import {applyTheme} from './theme.js';
 import {HUNGER_MIN,tick,lineInfo,stageOf,xpNeed,badgeGot,badgeCount,daysSince,streakToday,streakMult} from './economy.js';
+
+// The pet's picture: its sprite when we have one, else the original placeholder art
+export const petMarkup=(id,st)=>getSprite(id)?'<img class="sp" alt="" src="'+getSprite(id)+'">':art(id,st);
 
 export function render(){
   tick();
@@ -12,8 +16,10 @@ export function render(){
   const finished=S.done.length>=LINES.length;
   const reached=S.done.flatMap(i=>LINES[i]);if(!finished)reached.push(...LINES[S.line].slice(0,st+1));
   wantSprites(reached);
-  $('petArt').innerHTML=getSprite(id)?'<img class="sp" alt="" src="'+getSprite(id)+'">':art(id,st);
-  applyTheme(id);
+  if(!isEvolving()){ // the evolution animation owns the picture and the colours while it plays
+    $('petArt').innerHTML=petMarkup(id,st);
+    applyTheme(id);
+  }
   $('spInfo').textContent=LINES.flat().filter(getSprite).length+' of 151 sprites loaded'+(dbOk?'':' (no storage: kept only until you close)');
   $('petName').textContent='Level '+S.level;
   const nextEv=info.ev[st];
