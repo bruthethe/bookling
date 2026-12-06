@@ -1,5 +1,12 @@
-:root{--bg:#f4f1ea;--card:#fff;--ink:#23201c;--mut:#7a7368;--ac:#e4572e;--ok:#2e9e6b;--line:#e3ded2}
-@media(prefers-color-scheme:dark){:root{--bg:#171512;--card:#221f1b;--ink:#f0ebe0;--mut:#9a9385;--ac:#ff7a50;--ok:#4cc38a;--line:#37332c}}
+:root{color-scheme:light dark;--h1:20;--h2:150;--bg:hsl(var(--h1),28%,94%);--card:hsl(var(--h1),22%,99%);--ink:#23201c;--mut:#7a7368;--ac:hsl(var(--h1),70%,36%);--ok:hsl(var(--h2),55%,38%);--line:hsl(var(--h1),16%,85%);--on-ac:#fff;--on-ok:#fff;--ac-text:var(--ac);--ok-text:var(--ok)}
+/* Dark mode is pure CSS: JS only sets the hues (--h1/--h2), so the system theme can change at any time. */
+@media(prefers-color-scheme:dark){:root{--bg:hsl(var(--h1),28%,9%);--card:hsl(var(--h1),22%,13%);--ink:#f0ebe0;--mut:#9a9385;--ac:hsl(var(--h1),70%,72%);--ok:hsl(var(--h2),55%,64%);--line:hsl(var(--h1),16%,22%);--on-ac:#14110d;--on-ok:#14110d;--ac-text:var(--ac);--ok-text:var(--ok)}}
+/* Readable text on (and in) the dynamic colours, whatever the creature's hue: pick black or white
+   by lightness, and nudge accent-coloured text darker (light mode) or lighter (dark mode). */
+@supports (color:oklch(from red l c h)){
+  :root{--on-ac:oklch(from var(--ac) clamp(0,(.57 - l)*1000,1) 0 0);--on-ok:oklch(from var(--ok) clamp(0,(.57 - l)*1000,1) 0 0);--ac-text:oklch(from var(--ac) min(l,.5) c h);--ok-text:oklch(from var(--ok) min(l,.5) c h)}
+  @media(prefers-color-scheme:dark){:root{--ac-text:oklch(from var(--ac) max(l,.74) c h);--ok-text:oklch(from var(--ok) max(l,.74) c h)}}
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding-bottom:76px;transition:background .6s}
 .card,header,nav,.bar,.dx,input{transition:background .6s,border-color .6s}
@@ -9,7 +16,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 main{max-width:520px;margin:0 auto;padding:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 h2{font-size:15px;margin:0 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;background:var(--ac);color:#fff;cursor:pointer}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;background:var(--ac);color:var(--on-ac);cursor:pointer}
 button.sec{background:var(--line);color:var(--ink)}
 button:disabled{opacity:.4}
 .row{display:flex;gap:10px;align-items:center}
@@ -27,7 +34,7 @@ label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}
 .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:6px 0 4px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);z-index:6}
 nav button{flex:1;background:none;color:var(--mut);border-radius:0;padding:14px 4px;font-size:13px}
-nav button.on{color:var(--ac)}
+nav button.on{color:var(--ac-text)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
 .dx{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
 .dx{position:relative;overflow:hidden}
@@ -35,10 +42,10 @@ nav button.on{color:var(--ac)}
 .dx b{position:absolute;left:3px;bottom:1px;font-size:9px;font-weight:600;color:var(--mut);line-height:1}
 .dx.lock img{opacity:.4}
 .dx.got{border:2px solid var(--ok)}
-.dx.got b{color:var(--ok)}
-.dx.got.ns{background:var(--ok);color:#fff}
-.dx.got::after{content:'✓';position:absolute;top:2px;right:4px;font-size:11px;font-weight:700;color:var(--ok)}
-.dx.got.ns::after{color:#fff}
+.dx.got b{color:var(--ok-text)}
+.dx.got.ns{background:var(--ok);color:var(--on-ok)}
+.dx.got::after{content:'✓';position:absolute;top:2px;right:4px;font-size:11px;font-weight:700;color:var(--ok-text)}
+.dx.got.ns::after{color:var(--on-ok)}
 .dx.now{border:2px solid var(--ink);color:var(--ink);font-weight:700;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 3px var(--line)}}
 .stall{display:flex;justify-content:space-between;font-size:26px;padding:8px 12px;margin-bottom:12px;border-radius:12px;background:var(--bg);border-bottom:3px solid var(--line)}
@@ -83,4 +90,4 @@ details.card>summary::after{content:'\25B8';transition:transform .2s}
 details.card[open]>summary{margin-bottom:10px;color:var(--ink)}
 details.card[open]>summary::after{transform:rotate(90deg)}
 details.card>summary:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
-button.ok,button.sec.ok{background:var(--ok);color:#fff}
+button.ok,button.sec.ok{background:var(--ok);color:var(--on-ok)}
