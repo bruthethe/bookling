@@ -38,17 +38,17 @@ export function render(){
   $('bookInfo').textContent='Books finished: '+(S.books||0);
   const hasR=S.gold>0||S.crystal>0,canR=S.hunger>=50&&!finished;
   $('rareRow').style.display=hasR?'flex':'none';
-  $('feedGold').textContent='✨ ×'+S.gold;$('feedGold').disabled=S.gold<1||!canR;
-  $('feedCrystal').textContent='💎 ×'+S.crystal;$('feedCrystal').disabled=S.crystal<1||!canR;
-  $('rareInfo').textContent=hasR&&S.hunger<50?'Rare berries need hunger of 50% or more.':'';
+  $('feedGold').textContent='Give 🍙 ×'+S.gold;$('feedGold').disabled=S.gold<1||!canR;
+  $('feedCrystal').textContent='Give 🍔 ×'+S.crystal;$('feedCrystal').disabled=S.crystal<1||!canR;
+  $('rareInfo').textContent=hasR&&S.hunger<50?'Onigiri and burgers need hunger of 50% or more.':'';
   const hPh=60/HUNGER_MIN;
   $('rules').innerHTML='<li><b>Coins:</b> 1 page = '+S.cfg.page+' · 1 manga chapter = '+S.cfg.chap+'.</li>'
    +'<li><b>Berry:</b> costs '+S.cfg.price+' coins and gives '+S.cfg.xp+' XP.</li>'
    +'<li><b>Hunger:</b> goes from 0 to 100%. Drops 1 point every '+HUNGER_MIN+' min ('+hPh+' per hour), even with the app closed. From 100% to 50% takes '+(50*HUNGER_MIN/60)+' h, and to 0% takes '+(100*HUNGER_MIN/60)+' h.</li>'
    +'<li><b>Eating:</b> each berry restores 25 hunger. Below 50% hunger a berry only feeds the pet and gives no XP. Zero hunger has no other penalty.</li>'
    +'<li><b>Streak:</b> each day in a row with logged reading gives +5% reading coins from the 2nd day, up to +50% on the 11th. Every 7 days in a row you keep 1 grace day, which covers one day without reading. Without a grace day, skipping a day resets the streak.</li>'
-   +'<li><b>Finished book:</b> +'+S.cfg.book+' coins and a free berry with a better chance of being rare (40% golden, 10% crystal).</li>'
-   +'<li><b>Rare berries:</b> every berry you buy can turn out golden ✨ (8%, worth 2× XP) or crystal 💎 (1.5%, worth 5× XP). After 50 without a rare one, the next is guaranteed. Rare berries can only be fed at 50% hunger or more.</li>'
+   +'<li><b>Finished book:</b> +'+S.cfg.book+' coins and a free snack with a better chance of being special (40% onigiri, 10% burger).</li>'
+   +'<li><b>Special food:</b> every berry you buy can turn out to be an onigiri 🍙 (8%, worth 2× XP) or a burger 🍔 (1.5%, worth 5× XP). After 50 without a special one, the next is guaranteed. Special food can only be given at 50% hunger or more.</li>'
    +'<li><b>Badges:</b> 8 in total, earned by completing the line that ends at dex #18, #38, #57, #76, #94, #112, #132 and #151.</li>'
    +'<li><b>Level:</b> leveling up from level N costs 6 + 2×N XP.</li>'
    +'<li><b>Evolution:</b> 3-stage lines evolve at levels 16 and 32 (max 40). 2-stage lines evolve at 15 (max 30). No evolution: max 20. When a line is complete, the next creature arrives.</li>';
@@ -66,9 +66,15 @@ export function render(){
   document.querySelectorAll('[data-buy]').forEach(b=>{b.disabled=nb<1;b.textContent=nb>0?'Buy max ('+nb+')':'Buy max'});
 }
 
+// What came out of a purchase, shown as one "sticker" card per kind of berry
+const STICKERS=[['common','🍓','Berry',1],['gold','🍙','Onigiri',2],['crystal','🍔','Burger',5]];
 export function showPack(q,c){
-  $('packRes').innerHTML='<div class="pk"><span>'+q+' bought'+'</span>'
-   +(c.common?'<span>🍓 ×'+c.common+'</span>':'')
-   +(c.gold?'<span class="g">✨ golden ×'+c.gold+'</span>':'')
-   +(c.crystal?'<span class="c">💎 crystal ×'+c.crystal+'</span>':'')+'</div>';
+  $('packTitle').textContent='You got '+q+(q===1?' snack':' snacks');
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
+  $('packCards').replaceChildren(...STICKERS.filter(([k])=>c[k]).map(([k,icon,name,mult])=>{
+    const card=el('div','sticker '+k,'');
+    card.append(el('span','icon',icon),el('b','',name),el('span','qty','×'+c[k]),el('small','','+'+S.cfg.xp*mult+' XP each'));
+    return card;
+  }));
+  $('pack').showModal();
 }

@@ -12,6 +12,7 @@ $('addChaps').onclick=()=>{const n=parseInt($('chaps').value);if(!n||n<1)return;
 $('bookBtn').onclick=()=>{finishBook();save();render()};
 
 // Berries
+$('pack').onclick=e=>{if(e.target===$('pack'))$('pack').close()}; // tap outside to close
 document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{
   const r=buyMax();if(!r)return;
   showPack(r.q,r.c);save();render()});

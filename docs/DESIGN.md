@@ -26,11 +26,11 @@ Rules, architecture and the reasons behind a few decisions. The in-app version o
 - +5% reading coins per consecutive day from day 2, capped at +50% on day 11.
 - Every 7 consecutive days you bank 1 grace day (max 1), which covers one missed day.
 
-**Rare berries**
-- Each purchased berry rolls: common 90.5%, golden 8% (2× XP), crystal 1.5% (5× XP).
-- Pity: the 50th purchase in a row without a rare one is guaranteed rare (85% golden, 15% crystal).
-- "Finished a book" rolls 50% common, 40% golden, 10% crystal.
-- Rare berries can only be fed at 50% hunger or more, so they aren't wasted.
+**Special food**
+- Each purchased berry rolls: common 90.5%, onigiri 8% (2× XP), burger 1.5% (5× XP).
+- Pity: the 50th purchase in a row without a special one is guaranteed special (85% onigiri, 15% burger).
+- "Finished a book" rolls 50% common, 40% onigiri, 10% burger.
+- Special food can only be given at 50% hunger or more, so it isn't wasted. (In the code and saves they are still `gold` and `crystal`.)
 
 **Badges**: 8, earned on completing the line that ends at dex #18, #38, #57, #76, #94, #112, #132 and #151 (the effort is split roughly evenly).
 
