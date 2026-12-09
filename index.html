@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Bookling</title>
-<meta name="theme-color" content="#e4572e">
+<meta name="theme-color" content="#121212">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Read books and manga to feed and evolve your virtual pet.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v2.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-v2.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,6 +19,11 @@
   <span><span class="chip" id="coins">🪙 0</span> <span class="chip" id="berries">🍓 0</span></span>
 </header>
 <div id="toast"></div>
+<dialog id="pack" aria-labelledby="packTitle">
+  <h2 id="packTitle"></h2>
+  <div id="packCards" class="cards"></div>
+  <form method="dialog"><button class="full">Nice!</button></form>
+</dialog>
 
 <main>
 <section id="tab-pet">
@@ -34,21 +39,20 @@
     <div class="bar"><i id="xpBar"></i></div>
     <div class="meta"><span>Hunger</span><span id="hgTxt"></span></div>
     <div class="bar h"><i id="hgBar"></i></div>
-    <p class="feedp"><button id="feed" class="full" aria-label="Feed a berry">🍓</button></p>
+    <p class="feedp"><button id="feed" class="full" aria-label="Give a berry">Give 🍓</button></p>
     <div class="row" id="rareRow">
-      <button class="sec" id="feedGold" aria-label="Feed a golden berry"></button>
-      <button class="sec" id="feedCrystal" aria-label="Feed a crystal berry"></button>
+      <button class="sec" id="feedGold" aria-label="Give an onigiri"></button>
+      <button class="sec" id="feedCrystal" aria-label="Give a burger"></button>
     </div>
     <small id="rareInfo"></small>
     <small id="feedInfo"></small>
   </div>
   <div class="card">
     <h2>Berry stand</h2>
-    <div class="stall" aria-hidden="true"><span>🍓</span><span>🫐</span><span>🍒</span><span>🍇</span><span>🍓</span><span>🫐</span><span>🍒</span></div>
+    <div class="stall" aria-hidden="true"><span>🍓</span><span>🫐</span><span>🍙</span><span>🍒</span><span>🍔</span><span>🍇</span><span>🍓</span></div>
     <div class="row">
       <button class="sec" data-buy="max">Buy max</button>
     </div>
-    <div id="packRes"></div>
   </div>
 </section>
 

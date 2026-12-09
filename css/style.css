@@ -56,11 +56,22 @@ nav button.on{color:var(--ac-text)}
 .bd.off img{opacity:.22;filter:grayscale(1)}
 #toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;z-index:9;pointer-events:none;text-align:center;max-width:90%}
 #toast.on{opacity:1}
-.pk{display:flex;flex-wrap:wrap;gap:6px}
-.pk span{padding:6px 10px;border-radius:99px;border:1px solid var(--line);font-size:13px}
-.pk .g{border-color:#e0a800;box-shadow:0 0 10px #e0a80088;animation:pop 1.2s ease-in-out 3}
-.pk .c{border-color:#3ab8e8;box-shadow:0 0 12px #3ab8e8aa;animation:pop 1.2s ease-in-out 4}
-@keyframes pop{50%{transform:scale(1.1)}}
+/* purchase result: a modal with sticker cards */
+dialog{width:min(340px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog>*{margin:16px}
+dialog h2{text-align:center}
+.cards{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.sticker{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 8px;border:4px solid #fff;border-radius:14px;background:linear-gradient(160deg,#ffe3e8,#ffc2cd);color:#23201c;box-shadow:0 4px 12px #0005;transform:rotate(-3deg);animation:deal .45s ease-out backwards}
+.sticker:nth-child(2){transform:rotate(2deg);animation-delay:.18s}
+.sticker:nth-child(3){transform:rotate(-1deg);animation-delay:.36s}
+.sticker .icon{font-size:38px;line-height:1.2}
+.sticker b{font-size:13px}
+.sticker .qty{font-size:22px;font-weight:800}
+.sticker small{color:#4a443c;font-size:11px}
+.sticker.gold{background:linear-gradient(160deg,#eefbe4,#b5e48c);box-shadow:0 0 18px #6cc644cc}
+.sticker.crystal{background:linear-gradient(160deg,#fff6c7,#ffd23f);box-shadow:0 0 22px #e0a800ee}
+@keyframes deal{from{opacity:0;transform:translateY(24px) scale(.5) rotate(12deg)}}
 .bdg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .bd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
 .bd svg{width:44px;height:44px}
@@ -75,7 +86,6 @@ textarea{width:100%;height:90px;font:12px monospace;background:var(--bg);color:v
 #petName{font-size:20px;margin-top:6px}
 .feedp{margin:14px 0 0}
 #rareRow{margin-top:8px;display:none}
-#packRes{margin-top:10px}
 #streakTxt{font-size:18px}
 .bookp{margin:12px 0 4px}
 #rules{margin:0;padding-left:18px;font-size:14px;line-height:1.5}

@@ -63,8 +63,8 @@ export function buyMax(){
 export function finishBook(){
   S.books=(S.books||0)+1;S.coins+=S.cfg.book;
   const k=rollOne(.1,.4);S[KEYS[k]]++;
-  addLog('Finished a book → +'+S.cfg.book+' coins'+(k==='common'?'':k==='gold'?' and a golden berry':' and a crystal berry'));
-  toast('Book finished! +'+S.cfg.book+' coins'+(k==='common'?' and 1 berry 🍓':k==='gold'?' and a ✨ golden berry':' and a 💎 crystal berry'));
+  addLog('Finished a book → +'+S.cfg.book+' coins'+(k==='common'?'':k==='gold'?' and an onigiri':' and a burger'));
+  toast('Book finished! +'+S.cfg.book+' coins'+(k==='common'?' and 1 berry 🍓':k==='gold'?' and an onigiri 🍙':' and a burger 🍔'));
 }
 
 // Feed the pet. Returns false when nothing happened, otherwise {evolved}: true when the pet

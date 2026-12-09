@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
+### Changed
+- Buying berries now opens a window with one sticker card per kind received, replacing the small tags under the berry stand.
+- The feed buttons now read "Give 🍓".
+- The golden ✨ and crystal 💎 berries are now an onigiri 🍙 and a burger 🍔. Same odds and XP; saved progress carries over.
+- The installed app's top bar is near-black instead of orange.
+- New app icon and favicon: a strawberry on light red.
+
 ## [0.3.0] - 2026-12-06
 
 ### Added
