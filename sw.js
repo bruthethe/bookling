@@ -5,7 +5,7 @@ const CACHE = 'bookling-shell-v5';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/main.js', 'js/state.js', 'js/data.js', 'js/dom.js', 'js/economy.js', 'js/sprites.js',
-  'js/theme.js', 'js/art.js', 'js/ui.js', 'js/pwa.js', 'js/evolve.js', 'vendor/jszip.min.js',
+  'js/theme.js', 'js/art.js', 'js/ui.js', 'js/pwa.js', 'js/evolve.js', 'js/i18n.js', 'js/lang/en.js', 'js/lang/pt.js', 'js/lang/es.js', 'vendor/jszip.min.js',
   'icons/icon-192-v2.png', 'icons/icon-512-v2.png', 'icons/icon-maskable-512-v2.png',
   'icons/apple-touch-icon-v2.png', 'icons/favicon-32-v2.png',
 ];
