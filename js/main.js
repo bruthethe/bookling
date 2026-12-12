@@ -1,14 +1,14 @@
 import {S,save,exportCode,importCode,resetState} from './state.js';
 import {$,toast} from './dom.js';
 import {render,showPack,petMarkup} from './ui.js';
-import {gain,buyMax,finishBook,eat,migrateStreak,creature} from './economy.js';
+import {gain,buyMax,finishBook,eat,creature} from './economy.js';
 import {playEvolution,isEvolving} from './evolve.js';
 import {initPwa} from './pwa.js';
 import {loadSprites,importSprites,importBadges,onSpritesChange,downloadAll} from './sprites.js';
 
 // Reading
-$('addPages').onclick=()=>{const n=parseInt($('pages').value);if(!n||n<1)return;gain(n,S.cfg.page,'pages','pages');$('pages').value='';save();render()};
-$('addChaps').onclick=()=>{const n=parseInt($('chaps').value);if(!n||n<1)return;gain(n,S.cfg.chap,'manga chapters','chaps');$('chaps').value='';save();render()};
+$('addPages').onclick=()=>{const n=parseInt($('pages').value);if(!n||n<1)return;gain(n,S.cfg.page,'pages');$('pages').value='';save();render()};
+$('addChaps').onclick=()=>{const n=parseInt($('chaps').value);if(!n||n<1)return;gain(n,S.cfg.chap,'chaps');$('chaps').value='';save();render()};
 $('bookBtn').onclick=()=>{finishBook();save();render()};
 
 // Berries
@@ -57,17 +57,23 @@ function flash(btn,text){
   btn.textContent=text;btn.classList.add('ok');
   btn._t=setTimeout(()=>{btn.textContent=btn.dataset.label;btn.classList.remove('ok')},2000);
 }
-$('exp').onclick=async()=>{
-  $('bk').value=exportCode();
-  if(await copyCode()){flash($('exp'),'Copied ✓');toast('Code generated and copied')}
-  else toast('Code generated. Select it to copy.');
-};
+// Always regenerate so the code reflects the current progress.
 $('cp').onclick=async()=>{
-  if(!$('bk').value)$('bk').value=exportCode();
-  if(await copyCode()){flash($('cp'),'Copied ✓');toast('Code copied')}
+  $('bk').value=exportCode();
+  if(await copyCode()){flash($('cp'),'Copied ✓');toast('Backup code copied')}
   else toast('Could not copy. Select the text to copy it.');
 };
-$('imp').onclick=()=>{try{importCode($('bk').value);render();toast('Imported')}catch(e){toast('Invalid code')}};
+// Restoring replaces progress, so it needs a second tap (like Start over).
+const impBtn=$('imp');
+function resetImp(){clearTimeout(impBtn._t);delete impBtn.dataset.c;impBtn.textContent='Replace my progress with this backup'}
+impBtn.onclick=()=>{
+  if(!impBtn.dataset.c){
+    if(!$('rs').value.trim())return toast('Paste a backup code first');
+    impBtn.dataset.c=1;impBtn.textContent='Are you sure? Tap again';impBtn._t=setTimeout(resetImp,4000);return;
+  }
+  resetImp();
+  try{importCode($('rs').value);$('rs').value='';render();toast('Backup restored')}catch(e){toast(e.message||'Invalid code')}
+};
 $('reset').onclick=()=>{if($('reset').dataset.c){resetState();save();render();$('reset').textContent='Start over';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Are you sure? Tap again';}};
 
 // Sprite import
@@ -92,4 +98,4 @@ $('dlAll').onclick=async()=>{
 let frame=0;onSpritesChange(()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()})});
 
 initPwa();
-migrateStreak();render();loadSprites().then(render);setInterval(render,60000);
+render();loadSprites().then(render);setInterval(render,60000);

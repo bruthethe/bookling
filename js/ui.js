@@ -52,9 +52,12 @@ export function render(){
    +'<li><b>Badges:</b> 8 in total, earned by completing the line that ends at dex #18, #38, #57, #76, #94, #112, #132 and #151.</li>'
    +'<li><b>Level:</b> leveling up from level N costs 6 + 2×N XP.</li>'
    +'<li><b>Evolution:</b> 3-stage lines evolve at levels 16 and 32 (max 40). 2-stage lines evolve at 15 (max 30). No evolution: max 20. When a line is complete, the next creature arrives.</li>';
-  const rows=S.log.slice(0,15).map(l=>{const d=document.createElement('div');d.className='log';d.textContent=(l.d?new Date(l.d+'T00:00:00').toLocaleDateString()+' · ':'')+l.t;return d});
-  if(!rows.length){const e=document.createElement('small');e.textContent='Nothing yet.';rows.push(e)}
-  $('log').replaceChildren(...rows);
+  const nf=n=>Math.floor(n).toLocaleString();
+  $('stats').replaceChildren(...[
+    ['Pages read',S.pages],['Manga chapters read',S.chaps],['Books finished',S.books],['Coins spent',S.spent],
+    ['🍓 Berries eaten',S.ate_common],['🍙 Onigiri eaten',S.ate_gold],['🍔 Burgers eaten',S.ate_crystal]
+  ].map(([k,v])=>{const d=document.createElement('div');d.className='stat';
+    const a=document.createElement('span'),b=document.createElement('b');a.textContent=k;b.textContent=nf(v);d.append(a,b);return d}));
   $('dexCount').textContent='('+(S.done.reduce((a,i)=>a+LINES[i].length,0)+(finished?0:st+1))+'/151)';
   $('badges').innerHTML=BADGE_ENDS.map((e,i)=>'<div class="bd'+(badgeGot(e)?'':' off')+'">'+(BSP[i+1]?'<img alt="" src="'+BSP[i+1]+'">':'<svg viewBox="0 0 44 44"><g fill="hsl('+(45*i+10)+',70%,55%)">'+BSHAPES[i]+'</g><circle cx="22" cy="22" r="5" fill="#fff" fill-opacity=".55"/></svg>')+'<span>#'+e+'</span></div>').join('');
   $('bdInfo').textContent=Object.keys(BSP).length+' of 8 badges loaded';
