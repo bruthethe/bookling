@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-11
+
 ### Changed
 - Backup: saving and restoring are now separate. Restore is hidden behind "Restore from a backup…" with its own empty field and a two-tap confirmation; "Start over" is hidden too.
 - The History log is replaced by a Stats card (pages, chapters, books, coins spent, snacks eaten). Backup codes no longer grow with use.
