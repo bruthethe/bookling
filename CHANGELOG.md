@@ -6,8 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-11
+
 ### Added
-- Portuguese (Brazil) and Spanish translations, with a language picker (flags) at the top of Settings. The first language is picked from the browser; the choice is kept on the device and is not part of the backup code.
+- Portuguese (Brazil) and Spanish translations, with a language picker (real flag images, so they also show on Windows) at the top of Settings. The first language is picked from the browser; the choice is kept on the device and is not part of the backup code.
 
 ## [0.5.0] - 2026-12-11
 
