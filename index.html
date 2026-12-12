@@ -22,7 +22,7 @@
 <dialog id="pack" aria-labelledby="packTitle">
   <h2 id="packTitle"></h2>
   <div id="packCards" class="cards"></div>
-  <form method="dialog"><button class="full">Nice!</button></form>
+  <form method="dialog"><button class="full" data-i18n="nice">Nice!</button></form>
 </dialog>
 
 <main>
@@ -37,18 +37,18 @@
     </div>
     <div class="meta"><span>XP</span><span id="xpTxt"></span></div>
     <div class="bar"><i id="xpBar"></i></div>
-    <div class="meta"><span>Hunger</span><span id="hgTxt"></span></div>
+    <div class="meta"><span data-i18n="hunger">Hunger</span><span id="hgTxt"></span></div>
     <div class="bar h"><i id="hgBar"></i></div>
-    <p class="feedp"><button id="feed" class="full" aria-label="Give a berry">Give 🍓</button></p>
+    <p class="feedp"><button id="feed" class="full" aria-label="Give a berry" data-i18n="giveBerry" data-i18n-aria="ariaBerry">Give 🍓</button></p>
     <div class="row" id="rareRow">
-      <button class="sec" id="feedGold" aria-label="Give an onigiri"></button>
-      <button class="sec" id="feedCrystal" aria-label="Give a burger"></button>
+      <button class="sec" id="feedGold" aria-label="Give an onigiri" data-i18n-aria="ariaGold"></button>
+      <button class="sec" id="feedCrystal" aria-label="Give a burger" data-i18n-aria="ariaBurger"></button>
     </div>
     <small id="rareInfo"></small>
     <small id="feedInfo"></small>
   </div>
   <div class="card">
-    <h2>Berry stand</h2>
+    <h2 data-i18n="stand">Berry stand</h2>
     <div class="stall" aria-hidden="true"><span>🍓</span><span>🫐</span><span>🍙</span><span>🍒</span><span>🍔</span><span>🍇</span><span>🍓</span></div>
     <div class="row">
       <button class="sec" data-buy="max">Buy max</button>
@@ -58,100 +58,109 @@
 
 <section id="tab-read" hidden>
   <div class="card">
-    <h2>Streak</h2>
+    <h2 data-i18n="streak">Streak</h2>
     <b id="streakTxt"></b><br>
     <small id="streakSub"></small>
-    <p class="bookp"><button id="bookBtn" class="sec full">I finished a book</button></p>
+    <p class="bookp"><button id="bookBtn" class="sec full" data-i18n="finishBook">I finished a book</button></p>
     <small id="bookInfo"></small>
   </div>
   <div class="card">
-    <h2>Log reading</h2>
-    <label>Book pages read</label>
-    <div class="row"><input id="pages" type="number" min="1" inputmode="numeric" placeholder="e.g. 30"><button id="addPages" class="auto">Earn</button></div>
-    <label>Manga chapters read</label>
-    <div class="row"><input id="chaps" type="number" min="1" inputmode="numeric" placeholder="e.g. 3"><button id="addChaps" class="auto">Earn</button></div>
+    <h2 data-i18n="logReading">Log reading</h2>
+    <label data-i18n="pagesRead">Book pages read</label>
+    <div class="row"><input id="pages" type="number" min="1" inputmode="numeric" placeholder="e.g. 30" data-i18n-ph="phPages"><button id="addPages" class="auto" data-i18n="earn">Earn</button></div>
+    <label data-i18n="chapsRead">Manga chapters read</label>
+    <div class="row"><input id="chaps" type="number" min="1" inputmode="numeric" placeholder="e.g. 3" data-i18n-ph="phChaps"><button id="addChaps" class="auto" data-i18n="earn">Earn</button></div>
     <small id="rateInfo"></small>
   </div>
-  <div class="card"><h2>Stats</h2><div id="stats"></div></div>
+  <div class="card"><h2 data-i18n="stats">Stats</h2><div id="stats"></div></div>
 </section>
 
 <section id="tab-dex" hidden>
   <div class="card">
-    <h2>Badges <span id="badgeCount"></span></h2>
+    <h2><span data-i18n="badges">Badges</span> <span id="badgeCount"></span></h2>
     <div class="bdg" id="badges"></div>
-    <small>Each badge is earned by completing the line that ends at the indicated dex number.</small>
+    <small data-i18n="badgesNote">Each badge is earned by completing the line that ends at the indicated dex number.</small>
   </div>
   <div class="card">
-    <h2>Dex <span id="dexCount"></span></h2>
+    <h2><span data-i18n="dex">Dex</span> <span id="dexCount"></span></h2>
     <div class="grid" id="dexGrid"></div>
-    <small>✓ = already passed through it. Dark border = the current one. Faded = not reached yet.</small>
+    <small data-i18n="dexNote">✓ = already passed through it. Dark border = the current one. Faded = not reached yet.</small>
   </div>
 </section>
 
 <section id="tab-cfg" hidden>
   <div class="card">
-    <h2>Install</h2>
-    <p><button id="installBtn" class="full" hidden>Install app</button></p>
-    <small>Installed, Bookling opens full screen with its own icon and works offline. <b>Android (Chrome):</b> menu ⋮ → Install app. <b>iPhone (Safari):</b> Share → Add to Home Screen. <b>Desktop:</b> the install icon in the address bar.</small>
+    <h2 data-i18n="language">Language</h2>
+    <div class="row langs">
+      <button class="sec" data-lang="en" aria-pressed="true"><img class="flag" src="icons/flags/gb.svg" alt="" width="640" height="480">English</button>
+      <button class="sec" data-lang="pt" aria-pressed="false"><img class="flag" src="icons/flags/br.svg" alt="" width="640" height="480">Português</button>
+      <button class="sec" data-lang="es" aria-pressed="false"><img class="flag" src="icons/flags/es.svg" alt="" width="640" height="480">Español</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="install">Install</h2>
+    <p><button id="installBtn" class="full" hidden data-i18n="installBtn">Install app</button></p>
+    <small data-i18n-html="installNote">Installed, Bookling opens full screen with its own icon and works offline. <b>Android (Chrome):</b> menu ⋮ → Install app. <b>iPhone (Safari):</b> Share → Add to Home Screen. <b>Desktop:</b> the install icon in the address bar.</small>
   </div>
 
   <details class="card">
-    <summary>Economy</summary>
-    <label>Coins per book page</label><input id="cPage" type="number" min="0" step="0.1">
-    <label>Coins per manga chapter</label><input id="cChap" type="number" min="0" step="0.1">
-    <label>Price of one berry</label><input id="cPrice" type="number" min="1">
-    <label>XP per berry</label><input id="cXp" type="number" min="1">
-    <label>Coins per finished book</label><input id="cBook" type="number" min="0">
-    <p><button id="saveCfg" class="full">Save</button></p>
+    <summary data-i18n="economy">Economy</summary>
+    <label data-i18n="cPage">Coins per book page</label><input id="cPage" type="number" min="0" step="0.1">
+    <label data-i18n="cChap">Coins per manga chapter</label><input id="cChap" type="number" min="0" step="0.1">
+    <label data-i18n="cPrice">Price of one berry</label><input id="cPrice" type="number" min="1">
+    <label data-i18n="cXp">XP per berry</label><input id="cXp" type="number" min="1">
+    <label data-i18n="cBook">Coins per finished book</label><input id="cBook" type="number" min="0">
+    <p><button id="saveCfg" class="full" data-i18n="save">Save</button></p>
   </details>
 
   <details class="card">
-    <summary>Sprites</summary>
-    <label class="chk"><input id="remoteOn" type="checkbox"> Load sprites automatically</label>
-    <p><button id="dlAll" class="sec full">Download all sprites for offline</button></p>
+    <summary data-i18n="sprites">Sprites</summary>
+    <label class="chk"><input id="remoteOn" type="checkbox"> <span data-i18n="autoSprites">Load sprites automatically</span></label>
+    <p><button id="dlAll" class="sec full" data-i18n="dlAll">Download all sprites for offline</button></p>
     <small id="dlInfo"></small>
-    <small>By default, each creature's sprite is fetched from the open PokeAPI/sprites project when your pet reaches it, and kept in this browser so it works offline. Without a sprite, a creature shows original placeholder art. Fetching only contacts raw.githubusercontent.com (and jsDelivr as a backup) and sends no personal data.</small>
-    <label>Or use your own files (they take priority). Name them by dex number (<b>1.gif</b>, <b>25.png</b>…), or pick a ZIP of them.</label>
+    <small data-i18n="spritesNote">By default, each creature's sprite is fetched from the open PokeAPI/sprites project when your pet reaches it, and kept in this browser so it works offline. Without a sprite, a creature shows original placeholder art. Fetching only contacts raw.githubusercontent.com (and jsDelivr as a backup) and sends no personal data.</small>
+    <label data-i18n-html="ownFiles">Or use your own files (they take priority). Name them by dex number (<b>1.gif</b>, <b>25.png</b>…), or pick a ZIP of them.</label>
     <input id="spIn" type="file" multiple accept=".gif,.png,.webp,.zip,image/*">
     <small id="spInfo"></small>
-    <label>Badges: files 1 to 8, in the order they appear in the Dex</label>
+    <label data-i18n="ownBadges">Badges: files 1 to 8, in the order they appear in the Dex</label>
     <input id="bdIn" type="file" multiple accept=".png,.gif,.webp,image/*">
     <small id="bdInfo"></small>
   </details>
 
   <details class="card">
-    <summary>Backup</summary>
+    <summary data-i18n="backup">Backup</summary>
     <small id="persistInfo"></small>
-    <small>Your progress is saved only in this browser. Copy the backup code and keep it somewhere safe (notes, email, chat). Sprites are not included.</small>
-    <p><textarea id="bk" readonly placeholder="Your backup code appears here"></textarea></p>
-    <p><button class="full" id="cp">Copy backup code</button></p>
+    <small data-i18n="backupNote">Your progress is saved only in this browser. Copy the backup code and keep it somewhere safe (notes, email, chat). Sprites are not included.</small>
+    <p><textarea id="bk" readonly placeholder="Your backup code appears here" data-i18n-ph="phBackup"></textarea></p>
+    <p><button class="full" id="cp" data-i18n="copyCode">Copy backup code</button></p>
 
     <details class="sub">
-      <summary>Restore from a backup…</summary>
-      <small>This replaces your current progress with the backup. Paste a code you saved earlier, then confirm.</small>
-      <p><textarea id="rs" placeholder="Paste a backup code here"></textarea></p>
-      <p><button class="sec full" id="imp">Replace my progress with this backup</button></p>
+      <summary data-i18n="restore">Restore from a backup…</summary>
+      <small data-i18n="restoreNote">This replaces your current progress with the backup. Paste a code you saved earlier, then confirm.</small>
+      <p><textarea id="rs" placeholder="Paste a backup code here" data-i18n-ph="phRestore"></textarea></p>
+      <p><button class="sec full" id="imp" data-i18n="restoreBtn">Replace my progress with this backup</button></p>
     </details>
 
     <details class="sub">
-      <summary>Start over…</summary>
-      <small>This erases all your progress in this browser.</small>
-      <p><button class="sec full" id="reset">Start over</button></p>
+      <summary data-i18n="startOver">Start over…</summary>
+      <small data-i18n="startOverNote">This erases all your progress in this browser.</small>
+      <p><button class="sec full" id="reset" data-i18n="startOverBtn">Start over</button></p>
     </details>
   </details>
 
   <details class="card">
-    <summary>How it works</summary>
+    <summary data-i18n="how">How it works</summary>
     <ul id="rules"></ul>
   </details>
 </section>
 </main>
 
 <nav>
-  <button data-t="pet" class="on">Pet</button>
-  <button data-t="read">Read</button>
-  <button data-t="dex">Dex</button>
-  <button data-t="cfg">Settings</button>
+  <button data-t="pet" class="on" data-i18n="tabPet">Pet</button>
+  <button data-t="read" data-i18n="tabRead">Read</button>
+  <button data-t="dex" data-i18n="tabDex">Dex</button>
+  <button data-t="cfg" data-i18n="tabCfg">Settings</button>
 </nav>
 
 <script type="module" src="js/main.js"></script>

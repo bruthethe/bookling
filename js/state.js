@@ -52,15 +52,15 @@ export const exportCode=()=>{const p=b64(JSON.stringify([...ORDER.map(k=>S[k]),.
 export const MAX_CODE=500000;
 export function importCode(code){
   code=String(code).replace(/\s+/g,'');
-  if(!code||code.length>MAX_CODE)throw new Error('Invalid code');
+  if(!code||code.length>MAX_CODE)throw new Error('errCode');
   let saved;
   try{
     if(code.startsWith('BK1.')){
       const [,p,c,...extra]=code.split('.');
-      if(!p||c!==check(p)||extra.length)throw new Error('Code is damaged or incomplete');
+      if(!p||c!==check(p)||extra.length)throw new Error('errDamaged');
       const v=JSON.parse(unb64(p));if(!Array.isArray(v))throw 0;
       saved={cfg:{}};ORDER.forEach((k,i)=>saved[k]=v[i]);CFG.forEach((k,i)=>saved.cfg[k]=v[ORDER.length+i]);
     }else saved=JSON.parse(unb64(code)); // old format: the whole state as JSON
-  }catch(e){throw new Error(e.message&&e.message.startsWith('Code is')?e.message:'Invalid code')}
+  }catch(e){throw new Error(e.message==='errDamaged'?e.message:'errCode')}
   replaceState(saved);save();
 }

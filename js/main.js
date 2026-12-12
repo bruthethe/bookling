@@ -4,6 +4,7 @@ import {render,showPack,petMarkup} from './ui.js';
 import {gain,buyMax,finishBook,eat,creature} from './economy.js';
 import {playEvolution,isEvolving} from './evolve.js';
 import {initPwa} from './pwa.js';
+import {t,setLang,translatePage} from './i18n.js';
 import {loadSprites,importSprites,importBadges,onSpritesChange,downloadAll} from './sprites.js';
 
 // Reading
@@ -30,7 +31,7 @@ async function feed(kind){
   const anim=playEvolution({fromHTML:petMarkup(from.id,from.st),toHTML:()=>petMarkup(to.id,to.st),toId:to.id});
   render(); // numbers and bars update now; the picture waits for the animation
   await anim;
-  toast('✨ Evolved! Level '+S.level);
+  toast(t('evolved',{n:S.level}));
   render();
 }
 $('feed').onclick=()=>feed('common');
@@ -44,7 +45,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 });
 
 // Settings
-$('saveCfg').onclick=()=>{S.cfg={page:+$('cPage').value||0,chap:+$('cChap').value||0,price:Math.max(1,+$('cPrice').value||5),xp:Math.max(1,+$('cXp').value||10),book:Math.max(0,+$('cBook').value||0)};save();render();toast('Saved')};
+$('saveCfg').onclick=()=>{S.cfg={page:+$('cPage').value||0,chap:+$('cChap').value||0,price:Math.max(1,+$('cPrice').value||5),xp:Math.max(1,+$('cXp').value||10),book:Math.max(0,+$('cBook').value||0)};save();render();toast(t('saved'))};
 // Copy to the clipboard; if the browser refuses, fall back to selecting the text.
 async function copyCode(){
   const t=$('bk').value;
@@ -53,49 +54,54 @@ async function copyCode(){
 }
 // Show a short success state on the button itself, then restore its label.
 function flash(btn,text){
-  clearTimeout(btn._t);if(!btn.dataset.label)btn.dataset.label=btn.textContent;
+  clearTimeout(btn._t);
   btn.textContent=text;btn.classList.add('ok');
-  btn._t=setTimeout(()=>{btn.textContent=btn.dataset.label;btn.classList.remove('ok')},2000);
+  btn._t=setTimeout(()=>{btn.textContent=t(btn.dataset.i18n);btn.classList.remove('ok')},2000);
 }
 // Always regenerate so the code reflects the current progress.
 $('cp').onclick=async()=>{
   $('bk').value=exportCode();
-  if(await copyCode()){flash($('cp'),'Copied ✓');toast('Backup code copied')}
-  else toast('Could not copy. Select the text to copy it.');
+  if(await copyCode()){flash($('cp'),t('copied'));toast(t('codeCopied'))}
+  else toast(t('copyFailed'));
 };
 // Restoring replaces progress, so it needs a second tap (like Start over).
 const impBtn=$('imp');
-function resetImp(){clearTimeout(impBtn._t);delete impBtn.dataset.c;impBtn.textContent='Replace my progress with this backup'}
+function resetImp(){clearTimeout(impBtn._t);delete impBtn.dataset.c;impBtn.textContent=t('restoreBtn')}
 impBtn.onclick=()=>{
   if(!impBtn.dataset.c){
-    if(!$('rs').value.trim())return toast('Paste a backup code first');
-    impBtn.dataset.c=1;impBtn.textContent='Are you sure? Tap again';impBtn._t=setTimeout(resetImp,4000);return;
+    if(!$('rs').value.trim())return toast(t('pasteFirst'));
+    impBtn.dataset.c=1;impBtn.textContent=t('sure');impBtn._t=setTimeout(resetImp,4000);return;
   }
   resetImp();
-  try{importCode($('rs').value);$('rs').value='';render();toast('Backup restored')}catch(e){toast(e.message||'Invalid code')}
+  try{importCode($('rs').value);$('rs').value='';render();toast(t('restored'))}catch(e){toast(t(e.message==='errDamaged'?'errDamaged':'errCode'))}
 };
-$('reset').onclick=()=>{if($('reset').dataset.c){resetState();save();render();$('reset').textContent='Start over';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Are you sure? Tap again';}};
+$('reset').onclick=()=>{if($('reset').dataset.c){resetState();save();render();$('reset').textContent=t('startOverBtn');delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent=t('sure');}};
 
 // Sprite import
 $('bdIn').onchange=async e=>{
-  try{const n=await importBadges([...e.target.files]);toast(n?n+' badge(s) imported':'No files named 1 to 8 found')}
-  catch(err){toast('Import failed')}
+  try{const n=await importBadges([...e.target.files]);toast(n?t('badgesImported',{n}):t('noBadgeFiles'))}
+  catch(err){toast(t('importFailed'))}
   e.target.value='';render();
 };
 $('spIn').onchange=async e=>{
-  try{const n=await importSprites([...e.target.files]);toast(n?n+' sprite(s) imported':'No files named by number (e.g. 1.gif)')}
-  catch(err){toast('Import failed')}
+  try{const n=await importSprites([...e.target.files]);toast(n?t('spritesImported',{n}):t('noSpriteFiles'))}
+  catch(err){toast(t('importFailed'))}
   e.target.value='';render();
 };
 
 $('remoteOn').onchange=e=>{S.remote=e.target.checked;save();render()};
 $('dlAll').onclick=async()=>{
   const b=$('dlAll');b.disabled=true;
-  const n=await downloadAll(h=>{$('dlInfo').textContent='Downloading… '+h+' / 151'});
-  $('dlInfo').textContent=n===151?'All 151 sprites saved on this device.':n+' / 151 saved. Some failed, check your connection and try again.';
+  const n=await downloadAll(h=>{$('dlInfo').textContent=t('downloading',{n:h})});
+  $('dlInfo').textContent=n===151?t('allSaved'):t('someFailed',{n});
   b.disabled=false;render();
 };
 let frame=0;onSpritesChange(()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()})});
 
-initPwa();
+// Language: switching also clears any pending "tap again" confirmation
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
+  setLang(b.dataset.lang);resetImp();delete $('reset').dataset.c;translatePage();render();
+});
+
+translatePage();initPwa();
 render();loadSprites().then(render);setInterval(render,60000);

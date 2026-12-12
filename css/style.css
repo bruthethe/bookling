@@ -119,3 +119,6 @@ button.ok,button.sec.ok{background:var(--ok);color:var(--on-ok)}
 /* calm evolution for "reduce motion": opacity only, no movement or flashing */
 .pet.calm-out{opacity:0}
 @media(prefers-reduced-motion:reduce){.pet.calm{transition:opacity .75s ease!important}}
+.langs button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;font-size:14px}
+.flag{width:32px;height:24px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.langs button[aria-pressed=true]{background:var(--ac);color:var(--on-ac)}

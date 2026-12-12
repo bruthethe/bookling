@@ -126,3 +126,4 @@ I read things when I have time, and I may never act on them. Thanks for understa
 - [JSZip](https://stuk.github.io/jszip/) 3.10.1, dual-licensed MIT / GPLv3 (used here under MIT), in `vendor/`.
 - Sprites are fetched at run time from [PokeAPI/sprites](https://github.com/PokeAPI/sprites) and belong to their respective owners.
 - App icon: the strawberry from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache License 2.0), composed by `scripts/make-icons.py`.
+- Flags in the language picker: [flag-icons](https://github.com/lipis/flag-icons) (MIT), in `icons/flags/`.
