@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-11
+
+### Fixed
+- Shared links now show a proper preview image (a strawberry with the app name) instead of the first image on the page, which had become the UK flag.
+
 ## [0.6.0] - 2026-12-11
 
 ### Added
