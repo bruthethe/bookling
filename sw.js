@@ -1,7 +1,7 @@
 // Bookling service worker: makes the app shell work offline.
 // Strategy: network first (so updates are never stale or half-mixed), cache as the offline fallback.
 // Sprites are not handled here: they live in IndexedDB. Only same-origin GETs are touched.
-const CACHE = 'bookling-shell-v4';
+const CACHE = 'bookling-shell-v5';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/main.js', 'js/state.js', 'js/data.js', 'js/dom.js', 'js/economy.js', 'js/sprites.js',

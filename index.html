@@ -72,7 +72,7 @@
     <div class="row"><input id="chaps" type="number" min="1" inputmode="numeric" placeholder="e.g. 3"><button id="addChaps" class="auto">Earn</button></div>
     <small id="rateInfo"></small>
   </div>
-  <div class="card"><h2>History</h2><div id="log"></div></div>
+  <div class="card"><h2>Stats</h2><div id="stats"></div></div>
 </section>
 
 <section id="tab-dex" hidden>
@@ -122,11 +122,22 @@
   <details class="card">
     <summary>Backup</summary>
     <small id="persistInfo"></small>
-    <small>Your progress is saved only in this browser. Tap Generate code (it is copied for you) and keep it somewhere safe, or paste a code and tap Import code to restore it. Sprites are not included in the code.</small>
-    <p><textarea id="bk"></textarea></p>
-    <div class="row"><button class="sec" id="exp">Generate code</button><button class="sec" id="cp">Copy</button></div>
-    <p><button class="sec full" id="imp">Import code</button></p>
-    <p><button class="sec full" id="reset">Start over</button></p>
+    <small>Your progress is saved only in this browser. Copy the backup code and keep it somewhere safe (notes, email, chat). Sprites are not included.</small>
+    <p><textarea id="bk" readonly placeholder="Your backup code appears here"></textarea></p>
+    <p><button class="full" id="cp">Copy backup code</button></p>
+
+    <details class="sub">
+      <summary>Restore from a backup…</summary>
+      <small>This replaces your current progress with the backup. Paste a code you saved earlier, then confirm.</small>
+      <p><textarea id="rs" placeholder="Paste a backup code here"></textarea></p>
+      <p><button class="sec full" id="imp">Replace my progress with this backup</button></p>
+    </details>
+
+    <details class="sub">
+      <summary>Start over…</summary>
+      <small>This erases all your progress in this browser.</small>
+      <p><button class="sec full" id="reset">Start over</button></p>
+    </details>
   </details>
 
   <details class="card">

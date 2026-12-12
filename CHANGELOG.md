@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-11
+
+### Changed
+- Backup: saving and restoring are now separate. Restore is hidden behind "Restore from a backup…" with its own empty field and a two-tap confirmation; "Start over" is hidden too.
+- The History log is replaced by a Stats card (pages, chapters, books, coins spent, snacks eaten). Backup codes no longer grow with use.
+- Backup codes are about 3× shorter (`BK1.…`), carry a check that rejects truncated or mistyped codes, and ignore line breaks added by chat apps. Codes in the old format can still be restored.
+- Importing sprites and badges now has size limits (2 MB per file, 30 MB per ZIP, 2000 files), checked before unzipping, so a booby-trapped ZIP can't freeze the page.
+- Saves from very old versions that predate the stored day streak start the streak over.
+
 ## [0.4.0] - 2026-12-08
 
 ### Changed

@@ -52,7 +52,7 @@ export async function importBadges(files){
   let n=0;
   for(const f of files){
     const m=f.name.match(/(\d+)\.(gif|png|webp)$/i);if(!m)continue;
-    const k=+m[1];if(k<1||k>8)continue;
+    const k=+m[1];if(k<1||k>8||f.size>MAX_FILE)continue;
     await putBadge(k,new Blob([f],{type:MIME[m[2].toLowerCase()]}));n++;
   }
   return n;
@@ -61,21 +61,27 @@ export async function importBadges(files){
 function loadJSZip(){return new Promise((res,rej)=>{if(window.JSZip)return res();const s=document.createElement('script');s.src='vendor/jszip.min.js';s.onload=res;s.onerror=()=>rej();document.head.appendChild(s)})}
 
 // Returns how many sprites were imported (files named by dex number, or a ZIP of them)
+// Limits keep a huge or booby-trapped file (a "zip bomb") from freezing the tab.
+const MAX_FILE=2e6,MAX_ZIP=30e6,MAX_ENTRIES=2000,MAX_TOTAL=60e6;
 export async function importSprites(files){
-  let n=0;const kind={};
-  const take=async(name,getBlob)=>{
+  let n=0,total=0;const kind={};
+  const take=async(name,size,getBlob)=>{
     const m=name.match(/(?:^|\/)(\d+)\.(gif|png|webp)$/i);if(!m)return;
     const id=+m[1],ext=m[2].toLowerCase();if(id<1||id>151)return;
     if(/(back|shiny|female)/i.test(name))return;
     if(kind[id]==='gif'&&ext!=='gif')return;
+    if(!(size>=0&&size<=MAX_FILE)||total+size>MAX_TOTAL)return; // size is read before decompressing
+    total+=size;
     const b=await getBlob();await putSprite(id,new Blob([b],{type:MIME[ext]}));
     if(!kind[id])n++;kind[id]=ext;
   };
   for(const f of files){
     if(/\.zip$/i.test(f.name)){
-      await loadJSZip();const z=await JSZip.loadAsync(f);
-      for(const p of Object.keys(z.files)){if(!z.files[p].dir)await take(p,()=>z.files[p].async('blob'))}
-    }else await take(f.name,()=>f);
+      if(f.size>MAX_ZIP)throw new Error('zip too big');
+      await loadJSZip();const z=await JSZip.loadAsync(f),names=Object.keys(z.files);
+      if(names.length>MAX_ENTRIES)throw new Error('zip has too many files');
+      for(const p of names){const e=z.files[p];if(!e.dir)await take(p,e._data&&e._data.uncompressedSize,()=>e.async('blob'))}
+    }else await take(f.name,f.size,()=>f);
   }
   return n;
 }
